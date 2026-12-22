@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Montro Residence | Virtual tour | T Developments</title>
+  <meta name="description" content="Walk through Montro Residence in 360°. Fly over the master plan, step into the gardens, and select any building, floor and home as you go. Hosted by Swiss Inn.">
+  <meta name="theme-color" content="#0F1013">
+  <!-- seo -->
+  <link rel="canonical" href="https://dahy1.github.io/t-developments-website/montro-tour/index.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <meta property="og:site_name" content="T Developments">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://dahy1.github.io/t-developments-website/montro-tour/index.html">
+  <meta property="og:title" content="Montro Residence | Virtual tour | T Developments">
+  <meta property="og:description" content="Walk through Montro Residence in 360°. Fly over the master plan, step into the gardens, and select any building, floor and home as you go. Hosted by Swiss Inn.">
+  <meta property="og:image" content="https://dahy1.github.io/t-developments-website/assets/img/og/montro-residence.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dahy1.github.io/t-developments-website/assets/img/og/montro-residence.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Montro Residence | Virtual tour | T Developments","url":"https://dahy1.github.io/t-developments-website/montro-tour/index.html","description":"Walk through Montro Residence in 360°. Fly over the master plan, step into the gardens, and select any building, floor and home as you go. Hosted by Swiss Inn.","about":{"@type":"ApartmentComplex","name":"Montro Residence","url":"https://dahy1.github.io/t-developments-website/montro-residence.html"},"publisher":{"@id":"https://dahy1.github.io/t-developments-website/#org"}}</script>
+  <!-- /seo -->
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=59">
+  <link rel="stylesheet" href="css/t-system.css?v=59">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="T" viewBox="0 0 200 104"><path d="M0 0H200V38L174 16H26L0 38Z"/><path d="M83 16H117V70C117 92 130 98 160 98H164L166 104H34L36 98H40C70 98 83 92 83 70Z"/></symbol>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".28" stop-color="#8a929c"/><stop offset=".5" stop-color="#e6eaef"/><stop offset=".72" stop-color="#4b5058"/><stop offset="1" stop-color="#c8cdd4"/></linearGradient>
+  </defs>
+</svg>
+<!-- the site's page curtain: it arrives covering the screen, as the page before it left, and lifts once the aerial is in -->
+<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 200 104"><use href="#T"/></svg></div>
+
+<!-- TOUR -->
+<main class="tour" id="tour" aria-label="Montro virtual tour">
+
+  <!-- Aerial (master plan) -->
+  <div class="layer layer--aerial is-on" id="aerial">
+    <div class="aerial__inner" id="aerialInner">
+      <img class="aerial__img" id="aerialImg" alt="Aerial view of Montro Residence" draggable="false">
+      <svg class="aerial__svg" id="aerialSvg" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+
+  <!-- Floor view: full-screen plan of one floor -->
+  <section class="bldview" id="bldView" hidden aria-label="Building">
+    <div class="bv__stage" id="bvStage"><div class="bv__inner" id="bvInner">
+      <img class="bv__img" id="bvImg" alt="" draggable="false">
+      <svg class="bv__svg" id="bvSvg" preserveAspectRatio="none"></svg></div></div>
+    <nav class="bv__floors" id="bvFloors" aria-label="Floors"></nav>
+    <p class="bv__hint">Pick a floor to see its homes from above</p>
+  </section>
+  <section class="floorview" id="floorView" hidden aria-label="Floor plan">
+    <div class="fv__stage" id="fvStage">
+      <div class="fv__inner" id="fvInner">
+        <img class="fv__img" id="fvImg" alt="" draggable="false">
+        <img class="fv__plate fv__under" id="fvUnder" alt="" draggable="false" hidden>
+        <img class="fv__plate" id="fvPlate" alt="" draggable="false">
+        <svg class="fv__svg" id="fvSvg" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+    <div class="fvbar">
+      <div class="fvbar__grp" id="fvBuild"></div>
+      <div class="fvbar__grp" id="fvFloors"></div>
+      <button class="fvbar__fit" id="fvFit" aria-label="Fit the plan"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <aside class="fvcard" id="fvCard" hidden aria-live="polite"></aside>
+  </section>
+
+  <!-- 360 panorama -->
+  <div class="layer layer--pano" id="pano">
+    <div class="pano__view" id="panoView">
+      <div class="pano__cube" id="panoCube"></div>
+    </div>
+  </div>
+
+  <!-- Hotspots for whichever layer is on -->
+  <div class="spots" id="spots"></div>
+  <div class="flash" id="flash"></div>
+
+  <!-- Top bar: logo, where you are (opens the menu), tools -->
+  <header class="top">
+    <a class="pill tlogo" href="../index.html" target="_top" data-leave aria-label="T Developments, home"><svg viewBox="0 0 200 104"><use href="#T"/></svg><span>DEV<br>ELOP<br>MENTS</span></a>
+    <div class="pill nav" id="where">
+      <button class="nav__back" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+      <button class="nav__cur" id="menuBtn" aria-expanded="false" aria-controls="menu">
+        <span><small id="whereKicker">Master plan</small><b id="whereTitle">Montro Residence</b></span>
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="pill tools">
+      <button class="tool" id="rotateBtn" aria-label="Auto-rotate" title="Auto-rotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>
+      <button class="tool" id="layersBtn" aria-label="Show or hide labels" title="Labels" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></button>
+      <button class="tool" id="fsBtn" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <a class="tool" href="assets/montro-brochure.pdf" target="_blank" rel="noopener" aria-label="Brochure (PDF)" title="Brochure"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+    </div>
+    <button class="pill saved" id="savedBtn" aria-label="Saved homes"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Saved</span><i id="savedN">0</i></button>
+    <button class="cta" id="ctaBtn">Book a viewing</button>
+  </header>
+
+  <!-- Menu: every view and every section, opened from the "where" pill -->
+  <div class="menu" id="menu" hidden>
+    <div class="menu__col"><p class="menu__h">Views</p><div id="menuViews"></div></div>
+    <div class="menu__col"><p class="menu__h">Explore</p>
+      <button data-open="residences"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>All residences</button>
+      <button data-open="amenities"><svg viewBox="0 0 24 24"><path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V6a2 2 0 0 1 4 0M13 14V6a2 2 0 0 1 4 0M7 9h6"/></svg>Amenities</button>
+      <button data-open="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 8"/></svg>Gallery</button>
+      <button data-open="location"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Location</button>
+      <button data-open="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About Montro</button>
+      <button data-open="saved"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Saved homes</button>
+      <a href="assets/montro-brochure.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brochure (PDF)</a>
+      <a href="../montro-residence.html" target="_top" data-leave><svg viewBox="0 0 200 104"><use href="#T"/></svg>Montro Residence page</a>
+    </div>
+  </div>
+
+  <!-- Controls: layer switches on the map, home types on a floor -->
+  <aside class="ctl is-closed" id="ctl">
+    <button class="ctl__tab" id="ctlTab" aria-expanded="false" aria-controls="ctlBody"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Controls</span></button>
+    <div class="ctl__body" id="ctlBody"></div>
+  </aside>
+
+  <!-- Bottom pill: buildings on the map, viewpoints in 360° -->
+  <nav class="dock" id="dock" aria-label="Quick picks"></nav>
+
+  <!-- Mini map (in a 360° view) -->
+  <div class="minimap" id="minimap" hidden>
+    <img id="miniImg" alt="">
+    <div class="minimap__dots" id="miniDots"></div>
+  </div>
+
+  <!-- Corner: hide the interface, call -->
+  <div class="corner">
+    <button class="pill round" id="uiBtn" aria-label="Hide the interface" title="Hide the interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="pill round round--red" id="callBtn" aria-label="Call or request a callback" title="Contact sales"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+  </div>
+
+  <div class="hint" id="hint"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 1 1 4 0v6m0-2a2 2 0 1 1 4 0v4a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 3 15.5V13a2 2 0 1 1 4 0"/></svg><span id="hintText"></span></div>
+
+  <!-- Floating panel -->
+  <aside class="panel" id="panel" hidden>
+    <button class="panel__close" id="panelClose" aria-label="Close panel">×</button>
+    <div class="panel__body" id="panelBody"></div>
+  </aside>
+
+  <div class="tip" id="tip" hidden></div>
+</main>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="zoom__x" data-close aria-label="Close">×</button>
+  <button class="zoom__arrow zoom__arrow--prev" id="zoomPrev" aria-label="Previous">‹</button>
+  <img id="zoomImg" alt="">
+  <button class="zoom__arrow zoom__arrow--next" id="zoomNext" aria-label="Next">›</button>
+  <p class="zoom__cap" id="zoomCap"></p>
+</div>
+
+<div class="modal" id="contact" hidden role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal__scrim" data-close></div>
+  <form class="modal__panel form" id="enquiryForm" novalidate>
+    <button type="button" class="panel__close" data-close aria-label="Close">×</button>
+    <p class="kicker">Private viewing</p>
+    <h3 id="contactTitle">Let's find your home at Montro</h3>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Home of interest<input name="unit" id="fUnit" placeholder="e.g. C5-009 or any 2 bedroom"></label>
+    <button class="btn btn--solid btn--wide" type="submit">Request a call back</button>
+    <p class="form__status" id="formStatus" role="status"></p>
+  </form>
+</div>
+
+<script src="js/units.data.js?v=59"></script>
+<script src="js/tour.data.js?v=59"></script>
+<script src="js/orbit.data.js?v=59"></script>
+<script src="js/wire.data.js?v=59"></script>
+<script src="js/app.js?v=59"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+@import url('https://api.fontshare.com/v2/css?f[]=melodrama@300,400&display=swap');
+/* =========================================================
+   PAVIA: from the brochure into the garden
+   01 the brochure, rendered in 3D (frames in assets/img/p/pavia/seq): the cover opens, the camera dives into the first page
+   02 the location map, redrawn in fine line             03 a ride up the building, floor by floor
+   04 the plan sheets on a drawing table, with a loupe   05 the tour over the masterplan
+   06 renders and films on two drifting strips         07 the brochure's hang tag, with the request on it
+   Melodrama for the names, as the brochure sets them; Satoshi and the labels stay the house's own. Scoped to html.pv.
+   ========================================================= */
+html.pv{--pv-terra:#A1592B;--pv-deep:#5A2911;--pv-choc:#24130A;--pv-night:#170A04;--pv-brown:#3A2012;--pv-brown-2:#5E412C;--pv-brown-3:#8A6B50;
+  --pv-cream:#F3E2C3;--pv-paper:#F1E7D6;--pv-sand:#E6D6BC;--pv-plan:#D5CDB8;--pv-tag:#F4E9D6;
+  --pv-serif:'Melodrama','Didot','Bodoni MT',Georgia,serif;--pv-left:max(var(--pad),calc((100vw - var(--maxw)) / 2));background:var(--pv-night)}
+html.pv body{background:var(--pv-night)}
+html.pv main{--d-1:#FBF1E2;--d-2:#F0E1CA;--d-3:rgba(243,226,195,.66);--line:rgba(243,226,195,.18);--line-2:rgba(243,226,195,.42);
+  --mist:var(--pv-cream);--ink:var(--pv-brown);--paper:var(--pv-paper);--white:var(--pv-paper);
+  --l-1:var(--pv-brown);--l-2:var(--pv-brown-2);--l-3:var(--pv-brown-3);--line-d:rgba(58,32,18,.14);--line-d2:rgba(58,32,18,.28);--shade:36,19,10;color:var(--d-2)}
+html.pv ::selection{background:var(--pv-cream);color:var(--pv-brown)}
+html.pv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the header: cream over the dark, brown over the plan sheets. The number and the menu sit on brown glass,
+   so they still read where a photograph has a bright sky at the top; the nav, the WhatsApp button and the phone's dock take the same brown */
+html.pv .hdr{mix-blend-mode:normal;color:var(--pv-cream);transition:color .5s}
+html.pv .logo{filter:drop-shadow(0 1px 8px rgba(23,10,4,.55));transition:filter .5s}
+html.pv .hotline,html.pv .burger{border-color:rgba(243,226,195,.5);background:rgba(36,19,10,.34);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);transition:background .5s,border-color .5s}
+html.pv .hotline i,html.pv .burger span{background:currentColor}
+html.pv .enq{background:var(--pv-cream);color:var(--pv-brown);transition:background .5s,color .5s}
+html.pv .nav,html.pv .wa,html.pv .dock{--shade:36,19,10}
+html.pv .nav a{color:rgba(243,226,195,.78)}
+html.pv .nav a:hover{color:var(--pv-cream)}
+html.pv .nav a.on{color:var(--pv-brown)}
+html.pv .nav-ind{background:var(--pv-cream);box-shadow:0 0 18px rgba(243,226,195,.25)}
+html.pv .nav-prog i{background:rgba(243,226,195,.55)}
+html.pv .dock-enq{background:var(--pv-cream);color:var(--pv-brown)}
+html.pv.pv-ink .hdr{color:var(--pv-brown)}
+html.pv.pv-ink .logo{filter:none}
+html.pv.pv-ink .hotline,html.pv.pv-ink .burger{border-color:rgba(58,32,18,.42);background:rgba(241,231,214,.45)}
+html.pv.pv-ink .enq{background:var(--pv-brown);color:var(--pv-cream)}
+html.pv.menu-open .hdr{color:var(--pv-cream)}
+html.pv.menu-open .enq{background:var(--pv-cream);color:var(--pv-brown)}
+
+/* type */
+.pv-serif{font-family:var(--pv-serif);font-weight:300;text-transform:uppercase;letter-spacing:.005em;line-height:.86}
+.pv-k{display:inline-block;font-size:var(--fs-label);font-weight:500;letter-spacing:.24em;text-transform:uppercase;line-height:1.4}
+.pv-ulink{display:inline-flex;align-items:center;gap:var(--s-3);padding-bottom:6px;font-size:var(--fs-btn);font-weight:700;letter-spacing:var(--ls-btn);text-transform:uppercase;
+  background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .7s var(--ease)}
+.pv-ulink:hover{background-size:0 1px;background-position:100% 100%}
+.pv-ulink .arrow{width:14px;height:14px;transition:transform .5s var(--ease)}
+.pv-ulink:hover .arrow{transform:translateX(4px)}
+
+
+/* ---------- 01 · the brochure ---------- */
+.pv-hero{position:relative;background:var(--pv-night)}
+.pv-stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0B0503}
+/* a shade along the top, under the header, over the frames and the photograph alike so the handover stays exact */
+.pv-stage::after,.pv-open-pic::after{content:"";position:absolute;left:0;right:0;top:0;z-index:1;height:max(150px,20vh);pointer-events:none;background:linear-gradient(rgba(11,5,3,.5),rgba(11,5,3,0))}
+.pv-still img,.pv-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transform:translate(calc(var(--lx,0px) * var(--lk,0)),calc(var(--ly,0px) * var(--lk,0))) scale(calc(1 + .03 * var(--lk,0)))}
+.pv-cv{opacity:0}
+.pv-cv.on{opacity:1}
+.pv-hero-ui{position:absolute;inset:0;z-index:2;pointer-events:none;color:var(--pv-cream)}
+.pv-hero-ui a{pointer-events:auto}
+.pv-h-top{position:absolute;left:var(--pv-left);top:calc(var(--hdr) + 3.4vh);color:rgba(243,226,195,.72);transition:color .4s}
+.pv-h-top:hover{color:var(--pv-cream)}
+.pv-h-sub{position:absolute;left:var(--pv-left);bottom:clamp(40px,7.4vh,76px);display:grid;gap:4px;font-size:var(--fs-label);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,226,195,.86)}
+.pv-h-hint{position:absolute;right:var(--pad);bottom:clamp(40px,7.4vh,76px);display:flex;align-items:center;gap:var(--s-4);color:rgba(243,226,195,.82)}
+.pv-h-hint i{position:relative;width:56px;height:1px;background:rgba(243,226,195,.3);overflow:hidden}
+.pv-h-hint i::after{content:"";position:absolute;inset:0;background:var(--pv-cream);transform:translateX(-100%);animation:pvHint 2.4s var(--ease) infinite}
+@keyframes pvHint{60%,100%{transform:translateX(100%)}}
+.pv-h-cap{position:absolute;right:var(--pad);top:calc(var(--hdr) + 8px);color:rgba(243,226,195,.6)}
+
+.pv-open{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--pv-night)}
+.pv-open-pic{position:absolute;inset:0;overflow:hidden}
+.pv-open-pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none;transform-origin:50% 50%}
+.pv-open-dim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(23,10,4,.82) 0%,rgba(23,10,4,.5) 32%,rgba(23,10,4,0) 60%),linear-gradient(0deg,rgba(23,10,4,.45),transparent 30%)}
+.pv-open-t{position:absolute;left:0;top:0;bottom:0;width:min(48%,700px);display:grid;align-content:center;justify-items:start;padding:calc(var(--hdr) + 3vh) 0 clamp(56px,9vh,100px) var(--pv-left);color:var(--pv-cream)}
+.pv-open-t .pv-k{color:rgba(243,226,195,.7)}
+.pv-gh{font-size:clamp(64px,min(8.2vw,15svh),168px);margin:clamp(14px,2.4vh,26px) 0 clamp(20px,3.4vh,38px)}
+.pv-gh span{display:block}
+.pv-gh span+span{padding-left:.9em}
+.pv-open-t p{max-width:28em;font-size:var(--fs-lead);line-height:1.5;color:rgba(243,226,195,.88)}
+.pv-open-t .acts{margin-top:clamp(22px,4vh,40px)}
+.pv-open-cap{position:absolute;right:calc(var(--s-5) + var(--fab) + var(--s-4));bottom:clamp(28px,5vh,52px);color:rgba(255,255,255,.86);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+/* when the brochure plays, the opened page lies over the stage and the section is held still */
+html.pv-motion .pv-hero{height:100svh;min-height:560px;overflow:hidden}
+html.pv-motion .pv-open{position:absolute;inset:0;z-index:3;height:auto;min-height:0;visibility:hidden}
+
+/* ---------- 02 · prime location ---------- */
+.pv-map{--o1:#B5622F;--o2:#8E4620;--cr:#FBEBD2;position:relative;height:240svh;background:var(--o2);color:var(--cr)}
+.pv-map-view{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(120% 90% at 66% 46%,var(--o1),var(--o2) 78%)}
+/* the brochure's paper: a fine grain over the orange */
+.pv-map-paper{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pv-map-art{position:absolute;top:calc(var(--hdr) + 1vh);bottom:2vh;left:36%;right:1%}
+.pv-msvg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+/* the engraving: grid, hatching, rings, parcels */
+.pv-m-grid{fill:none;stroke:rgba(251,235,210,.09);stroke-width:1;vector-effect:non-scaling-stroke}
+.pv-m-hatch{fill:none;stroke:rgba(251,235,210,.15);stroke-width:1;vector-effect:non-scaling-stroke}
+.pv-m-rings circle{fill:none;stroke:rgba(251,235,210,.4);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:0 .006}
+.pv-m-parcels path{fill:rgba(251,235,210,.06);stroke:rgba(251,235,210,.5);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:4 4;stroke-linejoin:round;transition:fill .5s,stroke .5s}
+/* roads: a soft casing, two edge lines, the centre line that draws in, a run of light, the name along it */
+.pv-rd use,.pv-rd path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pv-rd-c{stroke:rgba(251,235,210,.62);stroke-dasharray:1 1}
+.pv-rd-e{stroke:#9C4C24;stroke-dasharray:1 1}
+.pv-rd-l{stroke:rgba(251,235,210,.45);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:.003 .005}
+.pv-rd-p{stroke:#FFF6E6;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:.03 .97;stroke-dashoffset:1;animation:pvRun 7s linear var(--d,0s) infinite}
+@keyframes pvRun{to{stroke-dashoffset:0}}
+.pv-rd-t{font-family:var(--f);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;fill:rgba(251,235,210,.86)}
+.pv-m-glow{mix-blend-mode:screen}
+.pv-plot-f{fill:rgba(255,226,168,.16)}
+.pv-plot-h{fill:none;stroke:rgba(255,236,200,.5);stroke-width:1;vector-effect:non-scaling-stroke}
+.pv-plot{fill:none;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-dasharray:1 1}
+.pv-plot-t{font-family:var(--pv-serif);font-size:34px;font-weight:300;letter-spacing:.3em;text-transform:uppercase;text-anchor:middle;fill:#FFF1DA}
+.pv-lm,.pv-rd,.pv-m-parcels path{transition:opacity .5s}
+.pv-lm-d{fill:var(--cr)}
+.pv-lm-o{fill:none;stroke:rgba(251,235,210,.45);stroke-width:1;vector-effect:non-scaling-stroke}
+.pv-lm-t{font-family:var(--f);font-size:16px;font-weight:500;letter-spacing:.02em;fill:var(--cr)}
+.pv-lm.r3 .pv-lm-t{font-size:15px;fill:rgba(251,235,210,.8)}
+/* pointing at the key: its places stay, the rest fall back */
+.pv-map.pick .pv-lm:not(.hl),.pv-map.pick .pv-rd:not(.hl),.pv-map.pick .pv-m-parcels path:not(.hl){opacity:.2}
+.pv-m-parcels path.hl{fill:rgba(251,235,210,.16);stroke:var(--cr)}
+.pv-map-key li.on b{color:var(--cr)}
+/* the pin: a gold drop in thin layers that turns slowly over the plot, rings spreading from its point */
+.pv-pin{position:absolute;left:0;top:0;width:60px;height:81px;margin:-81px 0 0 -30px;pointer-events:none;perspective:500px;z-index:1}
+.pv-pin-3d,.pv-pin-rot{position:absolute;inset:0;transform-style:preserve-3d}
+.pv-pin-rot{animation:pvSpin 10s linear infinite}
+.pv-pin-rot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(var(--z))}
+.pv-pin-back{transform:translateZ(var(--z)) rotateY(180deg)!important}
+@keyframes pvSpin{to{transform:rotateY(360deg)}}
+.pv-pin-sh{position:absolute;left:50%;bottom:-7px;width:34px;height:9px;margin-left:-17px;border-radius:50%;background:rgba(60,20,4,.5);filter:blur(4px)}
+.pv-pin-base i{position:absolute;left:50%;bottom:-2px;width:64px;height:22px;margin:0 0 -11px -32px;border-radius:50%;border:1px solid rgba(255,236,200,.7);opacity:0;animation:pvRipple 3.6s ease-out infinite}
+.pv-pin-base i:nth-child(2){animation-delay:1.2s}.pv-pin-base i:nth-child(3){animation-delay:2.4s}
+@keyframes pvRipple{from{transform:scale(.2);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.pv-map-ui{position:absolute;left:0;top:0;bottom:0;width:min(42%,640px);display:grid;align-content:center;justify-items:start;padding:calc(var(--hdr) + 2vh) 0 clamp(40px,6vh,72px) var(--pv-left);color:var(--cr);z-index:2}
+.pv-map-ui .pv-k{color:rgba(251,235,210,.72)}
+.pv-map-ui h2{text-wrap:balance;font-size:clamp(40px,min(4vw,7.4svh),84px);margin:var(--s-4) 0 clamp(16px,2.6vh,28px)}
+.pv-map-ui p{font-size:var(--fs-lead);line-height:var(--lh-lead);color:rgba(251,235,210,.88);max-width:26em}
+.pv-map-key{width:100%;max-width:520px;margin:clamp(18px,3.4vh,36px) 0 clamp(18px,3vh,32px);border-top:1px solid rgba(251,235,210,.24)}
+.pv-map-key li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:var(--s-4);padding:clamp(8px,1.3vh,13px) 0;border-bottom:1px solid rgba(251,235,210,.24);transition:background .4s}
+.pv-map-key b{font-size:var(--fs-label);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,235,210,.6);padding-top:3px;transition:color .4s}
+.pv-map-key span{font-size:15px;font-weight:500;color:var(--cr)}
+.pv-map-ui .pv-ulink{color:var(--cr)}
+
+/* ---------- 03 · three ways to live ---------- */
+.pv-lift{background:var(--pv-night)}
+.pv-lift-view{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.pv-lp{position:absolute;inset:0;z-index:0;margin:0;overflow:hidden;background:var(--pv-night)}
+.pv-lp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-lp figcaption{position:absolute;right:calc(var(--s-5) + var(--fab) + var(--s-4));bottom:clamp(28px,5vh,52px);z-index:2;color:rgba(255,255,255,.86);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.pv-lift-dim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(23,10,4,.86) 0%,rgba(23,10,4,.56) 30%,rgba(23,10,4,0) 58%),linear-gradient(270deg,rgba(23,10,4,.62) 0%,rgba(23,10,4,.3) 13%,rgba(23,10,4,0) 26%),linear-gradient(0deg,rgba(23,10,4,.5),transparent 26%),linear-gradient(180deg,rgba(23,10,4,.5),transparent 20%)}
+/* riding up: the next floor's view comes down from above and pushes the last one out below, a lit floor edge between them */
+@media (min-width:901px){
+  html.pv-motion .pv-lp{will-change:transform;box-shadow:0 26px 60px -6px rgba(10,4,1,calc(.6 * var(--seam,0)))}
+  html.pv-motion .pv-lp::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:3;height:2px;background:var(--pv-cream);box-shadow:0 0 22px 3px rgba(255,214,160,.45);opacity:var(--seam,0);pointer-events:none}
+}
+.pv-lift-ui{position:absolute;left:0;top:0;bottom:0;width:min(44%,640px);display:grid;grid-template-rows:auto 1fr;padding:calc(var(--hdr) + 4vh) 0 clamp(64px,10vh,110px) var(--pv-left);color:var(--pv-cream)}
+.pv-lift-k{color:rgba(243,226,195,.66)}
+.pv-floors{display:grid;align-items:center}
+.pv-fl{grid-area:1/1}
+.pv-fl .pv-k{color:rgba(243,226,195,.7)}
+.pv-fl h3{font-size:clamp(56px,min(6.4vw,12.6svh),124px);margin:var(--s-4) 0 var(--s-5)}
+.pv-fl p{font-size:var(--fs-lead);line-height:var(--lh-lead);color:rgba(243,226,195,.86);max-width:24em}
+.pv-fl dl{display:flex;gap:clamp(24px,3vw,56px);margin-top:clamp(20px,3.4vh,36px);padding-top:var(--s-4);border-top:1px solid rgba(243,226,195,.22)}
+.pv-fl dt{font-size:var(--fs-label);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,226,195,.62)}
+.pv-fl dd{font-size:clamp(18px,1.5vw,24px);font-weight:500;margin-top:4px;white-space:nowrap}
+.pv-shaft{position:absolute;right:calc(var(--pad) + 8px);top:50%;z-index:2;margin:0;display:flex;align-items:stretch;gap:var(--s-4);transform:translateY(-46%)}
+/* the elevation sits on a small pane of frosted glass, light enough to keep the photograph behind it */
+.pv-shaft{padding:22px 24px 18px 18px;gap:14px;border-radius:6px;background:linear-gradient(160deg,rgba(255,244,228,.16),rgba(255,244,228,.06));border:1px solid rgba(255,244,228,.24);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15)}
+.pv-shaft svg{filter:drop-shadow(0 1px 1.5px rgba(30,12,4,.45))}
+.pv-shaft svg{width:clamp(170px,11.6vw,225px);height:auto;overflow:visible}
+.pv-el{fill:none;stroke:rgba(243,226,195,.9);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pv-el-w{fill:none;stroke:rgba(243,226,195,.66);stroke-width:1;vector-effect:non-scaling-stroke}
+.pv-el-f{fill:none;stroke:rgba(243,226,195,.36);stroke-width:.8;vector-effect:non-scaling-stroke}
+.pv-band{fill:rgba(255,244,228,.2);stroke:none}
+.pv-shaft-l{order:-1;position:relative;width:78px;white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,244,228,.62);text-shadow:0 1px 2px rgba(30,12,4,.5)}
+.pv-shaft-l li{position:absolute;right:0;transform:translateY(-50%);transition:color .5s}
+.pv-shaft-l li::after{content:"";display:inline-block;width:10px;height:1px;margin-left:6px;vertical-align:middle;background:currentColor}
+.pv-shaft-l li:nth-child(1){top:18.8%}
+.pv-shaft-l li:nth-child(2){top:53.5%}
+.pv-shaft-l li:nth-child(3){top:84.4%}
+.pv-shaft-l li.on{color:var(--pv-cream)}
+.pv-lift-steps{position:absolute;left:var(--pv-left);bottom:clamp(28px,5vh,52px);display:flex;gap:8px}
+.pv-lift-steps li,.pv-tour-steps li{width:24px;height:2px;background:rgba(243,226,195,.28);transition:width .8s var(--ease),background .5s}
+.pv-lift-steps li.on,.pv-tour-steps li.on{width:56px;background:var(--pv-cream)}
+
+/* ---------- 04 · every home: the homes as the buildings stand, then the drawing table ---------- */
+.pv-plans{background:var(--pv-plan);color:var(--pv-brown);padding-block:var(--sec)}
+.pv-plans-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,96px);align-items:end}
+.pv-plans-h .pv-k{color:var(--pv-terra)}
+.pv-plans-h h2{font-size:clamp(48px,min(4.8vw,9svh),100px);margin-top:var(--s-4)}
+.pv-plans-h p{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--pv-brown-2)}
+/* the section through the buildings: roof line on top, floor lines between, the ground drawn heavier */
+.pv-elev{--evc:minmax(170px,1fr) repeat(3,minmax(0,1.5fr));margin-top:clamp(32px,5.5vh,60px);border-bottom:2px solid var(--pv-brown)}
+.pv-ev-head,.pv-ev-floor{display:grid;grid-template-columns:var(--evc)}
+.pv-ev-head b{padding:0 0 10px clamp(12px,1.2vw,20px);font-weight:300;font-size:clamp(26px,2vw,36px);line-height:1;color:var(--pv-brown)}
+.pv-ev-floor{border-top:1px solid var(--line-d2)}
+.pv-ev-floor:first-of-type{border-top:2px solid var(--pv-brown)}
+.pv-ev-name{display:grid;grid-template-columns:1fr auto;column-gap:var(--s-3);align-content:center;padding:14px var(--s-4) 14px 0}
+.pv-ev-name b{font-size:var(--fs-label);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pv-brown)}
+.pv-ev-name span{grid-column:1;margin-top:4px;font-size:13px;color:var(--pv-brown-3)}
+.pv-ev-name em{grid-column:2;grid-row:1/3;align-self:center;font-family:var(--pv-serif);font-style:normal;font-weight:300;font-size:30px;line-height:1;color:var(--pv-terra)}
+.pv-ev-cell{display:flex;flex-wrap:wrap;align-content:center;gap:6px;padding:clamp(10px,1.4vh,14px) clamp(12px,1.2vw,20px);border-left:1px solid var(--line-d)}
+.pv-ev-cell.is-none{background:repeating-linear-gradient(-45deg,transparent 0 9px,rgba(58,32,18,.09) 9px 10px)}
+.pv-u{display:inline-flex;align-items:baseline;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line-d2);border-radius:100px;color:var(--pv-brown);transition:background .4s,color .4s,border-color .4s}
+.pv-u b{font-size:14px;font-weight:700;line-height:38px;letter-spacing:.04em}
+.pv-u span{font-size:12px;color:var(--pv-brown-3);transition:color .4s}
+.pv-u:hover,.pv-u:focus-visible{border-color:var(--pv-brown)}
+.pv-u.on{background:var(--pv-brown);border-color:var(--pv-brown);color:var(--pv-cream)}
+.pv-u.on span{color:rgba(243,226,195,.7)}
+/* the drawing table: the sizes written on the left, the drawing on its paper on the right */
+.pv-sheet{margin:clamp(40px,7vh,80px) 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,5vw,96px);align-items:center}
+.pv-sh-k{color:var(--pv-terra)}
+.pv-sheet-code{font-family:var(--pv-serif);font-weight:300;font-size:clamp(48px,min(4.6vw,9svh),92px);line-height:.95;letter-spacing:-.01em;color:var(--pv-brown);margin:var(--s-3) 0 clamp(20px,4vh,40px)}
+.pv-sh-dl{border-top:1px solid var(--line-d2)}
+.pv-sh-dl div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);padding:12px 0;border-bottom:1px solid var(--line-d2)}
+.pv-sh-dl div[hidden]{display:none}
+.pv-sh-dl dt{font-size:var(--fs-label);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--pv-brown-3)}
+.pv-sh-dl dd{font-size:17px;color:var(--pv-brown)}
+.pv-sh-dl dd b{font-family:var(--pv-serif);font-weight:400;font-size:34px;line-height:1;color:var(--pv-terra)}
+.pv-sh-open{margin-top:clamp(24px,4vh,40px);color:var(--pv-brown)}
+.pv-sheet-pic{position:relative;display:block;width:100%;height:clamp(360px,62svh,660px);overflow:hidden;border-radius:4px;background:var(--pv-plan);padding:clamp(16px,2vw,32px);
+  box-shadow:0 1px 0 rgba(58,32,18,.08),0 40px 70px -40px rgba(58,32,18,.45);outline:1px solid rgba(58,32,18,.14);outline-offset:-10px;cursor:zoom-in;transition:outline-color .5s}
+.pv-sheet-pic:hover{outline-color:rgba(58,32,18,.36)}
+.pv-sheet-pic img{display:block;width:100%;height:100%;object-fit:contain;max-width:none}
+.pv-loupe{position:absolute;left:0;top:0;width:clamp(180px,15vw,280px);aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.6);
+  background-color:var(--pv-plan);background-repeat:no-repeat;border:1px solid rgba(58,32,18,.5);
+  box-shadow:0 20px 50px -14px rgba(36,19,10,.55),inset 0 0 0 6px rgba(213,205,184,.6);transition:opacity .35s,transform .45s var(--ease)}
+.pv-sheet-pic.lens .pv-loupe{opacity:1;transform:scale(1)}
+.pv-sheet-pic.lens{cursor:none}
+.pv-touch{display:none}
+@media (max-width:900px),(hover:none){.pv-fine{display:none}.pv-touch{display:inline}}
+/* ---------- 05 · inside the gate ---------- */
+.pv-tour{background:var(--pv-night);color:var(--pv-cream)}
+.pv-tour-view{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.pv-tour-pan{position:absolute;inset:0}
+.pv-tour-cam{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+.pv-tour-cam img{width:100%;height:100%;object-fit:cover}
+.pv-spot{position:absolute;left:var(--x);top:var(--y);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;
+  transform:scale(calc(1 / var(--s,1)));color:var(--pv-cream);font-size:11px;font-weight:700;letter-spacing:.06em}
+.pv-spot i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(243,226,195,.9);background:rgba(90,41,17,.6);transition:transform .6s var(--ease),background .6s}
+.pv-spot::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--pv-cream);animation:pvSpot 2.4s ease-out infinite}
+@keyframes pvSpot{from{transform:scale(1);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.pv-spot b{position:relative}
+.pv-spot:hover i,.pv-spot.on i{background:var(--pv-terra);transform:scale(1.2)}
+.pv-tour-dim{position:absolute;inset:0;pointer-events:none;transition:opacity 1s;
+  background:linear-gradient(90deg,rgba(23,10,4,.88) 0%,rgba(23,10,4,.6) 30%,rgba(23,10,4,0) 56%),linear-gradient(0deg,rgba(23,10,4,.55),transparent 28%)}
+.pv-tour-ui{position:absolute;left:0;top:0;bottom:0;width:min(42%,620px);display:grid;align-content:center;padding:calc(var(--hdr) + 3vh) 0 clamp(64px,10vh,110px) var(--pv-left)}
+.pv-stop{grid-area:1/1;align-self:center}
+.pv-stop .pv-k{color:rgba(243,226,195,.66)}
+.pv-stop h2,.pv-stop h3{font-size:clamp(56px,min(6.4vw,12.6svh),124px);margin:var(--s-4) 0 var(--s-5);color:var(--pv-cream)}
+.pv-stop p{font-size:var(--fs-lead);line-height:var(--lh-lead);color:rgba(243,226,195,.86);max-width:24em}
+.pv-stop .pv-ulink{margin-top:clamp(20px,3.6vh,36px)}
+.pv-stop-pic{display:block;margin-top:clamp(20px,3.4vh,36px);width:min(360px,100%);aspect-ratio:16/10;overflow:hidden;border-radius:4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.pv-stop-pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pv-stop-pic:hover img{transform:scale(1.05)}
+.pv-tour-steps{position:absolute;left:var(--pv-left);bottom:clamp(28px,5vh,52px);display:flex;gap:8px}
+.pv-tour-cap{position:absolute;right:var(--pad);top:calc(var(--hdr) + 8px);color:rgba(243,226,195,.8);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* ---------- 06 · in pictures ---------- */
+.pv-media{background:#0D0603;color:var(--pv-cream);padding-block:var(--sec);overflow:hidden}
+.pv-media-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(32px,5vw,96px);align-items:end}
+.pv-media-h .pv-k{grid-column:1/-1;color:rgba(243,226,195,.66)}
+.pv-media-h h2{font-size:clamp(48px,min(5vw,10svh),104px);margin-top:var(--s-4)}
+.pv-media-h p{font-size:var(--fs-lead);line-height:var(--lh-lead);color:rgba(243,226,195,.84);max-width:24em}
+/* two endless strips of equal prints with even gaps; they drift on their own and move under a drag or a swipe */
+.pv-reels{--cw:clamp(280px,24vw,460px);--gap:clamp(14px,1.4vw,24px);display:grid;gap:clamp(28px,4.5vh,48px);margin-top:clamp(40px,7vh,72px)}
+.pv-reel{display:flex;gap:var(--gap);width:max-content;cursor:grab;user-select:none;touch-action:pan-y;will-change:transform}
+.pv-reel.drag{cursor:grabbing}
+.pv-reel.drag .pv-mi button{pointer-events:none}
+.pv-mi{flex:none;width:var(--cw);margin:0}
+.pv-mi button{position:relative;display:block;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:#1C0F07;cursor:inherit}
+.pv-mi img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;-webkit-user-drag:none;transition:filter .8s}
+.pv-mi button:hover img{filter:brightness(1.06)}
+.pv-mi figcaption{display:flex;gap:12px;margin-top:14px;font-size:14px;line-height:1.4;color:rgba(243,226,195,.76)}
+.pv-mi figcaption b{flex:none;font-size:10px;font-weight:700;letter-spacing:.14em;color:rgba(243,226,195,.42);padding-top:3px}
+/* a film: the poster darkened a touch, a cream disc to play it */
+.pv-mi.is-film img{filter:brightness(.78)}
+.pv-mi.is-film button:hover img{filter:brightness(.9)}
+.pv-mi-play{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;align-content:center;gap:5px;width:84px;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--pv-cream);color:var(--pv-brown,#3B1809);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:transform .6s var(--ease)}
+.pv-mi-play i{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.pv-mi-play::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(243,226,195,.6);animation:pvSpot 2.6s ease-out infinite}
+.pv-mi button:hover .pv-mi-play{transform:translate(-50%,-50%) scale(1.1)}
+/* under the rail: where you are, how far along, and a step either way */
+.pv-media-cap{margin-top:clamp(28px,4.5vh,48px);color:rgba(243,226,195,.46)}.pv-film{display:flex;align-items:center;gap:var(--s-3);padding:5px var(--s-5) 5px 5px;border:1px solid rgba(243,226,195,.32);border-radius:100px;text-align:left;color:var(--pv-cream);transition:background .5s,border-color .5s}
+.pv-film:hover{background:rgba(243,226,195,.1);border-color:var(--pv-cream)}
+.pv-film img{flex:none;width:58px;height:38px;object-fit:cover;border-radius:100px}
+.pv-film>span{display:grid;gap:1px}
+.pv-film .lbl{color:rgba(243,226,195,.6);font-size:9px}
+.pv-film b{font-size:13px;font-weight:500}
+
+/* ---------- 07 · the hang tag ---------- */
+.pv-tag{position:relative;overflow:hidden;background:var(--pv-night);color:var(--pv-cream);min-height:100svh;display:flex;align-items:center;padding:calc(var(--hdr) + 2vh) 0 clamp(28px,5vh,56px)}
+.pv-tag-bg{position:absolute;inset:0}
+.pv-tag-bg img{width:100%;height:100%;object-fit:cover}
+.pv-tag-dim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(23,10,4,.86) 0%,rgba(23,10,4,.55) 40%,rgba(23,10,4,.2) 70%,rgba(23,10,4,.35)),linear-gradient(0deg,rgba(23,10,4,.5),transparent 30%),linear-gradient(180deg,rgba(23,10,4,.45),transparent 20%)}
+.pv-tag-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,104px);align-items:center}
+.pv-tag-t .pv-k{color:rgba(243,226,195,.7)}
+.pv-tag-t h2{font-size:clamp(60px,6.4vw,128px);margin:var(--s-5) 0 var(--s-6)}
+.pv-tag-t p{font-size:var(--fs-lead);line-height:var(--lh-lead);color:rgba(243,226,195,.88);max-width:28em}
+.pv-tag-t a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* the tag: a card with its top corners cut, a brass eyelet and a string; a rule runs inside its edge as on the brochure */
+.pv-hang{position:relative;justify-self:end;width:min(430px,100%);filter:drop-shadow(0 44px 50px rgba(10,3,0,.55))}
+.pv-string{position:absolute;left:50%;bottom:calc(100% - 38px);height:60vh;width:1px;margin-left:-.5px;background:linear-gradient(rgba(243,226,195,0),rgba(243,226,195,.75))}
+.pv-label{--c:58px;position:relative;display:grid;justify-items:center;padding:84px clamp(28px,3vw,44px) 30px;background:var(--pv-tag);color:var(--pv-brown);transform-origin:50% 38px;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%,0 var(--c))}
+.pv-label::before,.pv-label::after{content:"";position:absolute;pointer-events:none}
+.pv-label::before{inset:12px;background:rgba(161,89,43,.6);clip-path:polygon(51px 0,calc(100% - 51px) 0,100% 51px,100% 100%,0 100%,0 51px)}
+.pv-label::after{inset:13px;background:var(--pv-tag);clip-path:polygon(50.4px 0,calc(100% - 50.4px) 0,100% 50.4px,100% 100%,0 100%,0 50.4px)}
+.pv-label>*{position:relative;z-index:1}
+.pv-label-hole{position:absolute;left:50%;top:38px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#2A1408;box-shadow:inset 0 0 0 3px #C29A5E,0 1px 0 rgba(255,255,255,.6)}
+.pv-label-logo{width:min(56%,210px);height:auto}
+.pv-label-k{margin:var(--s-3) 0 var(--s-5);text-align:center;color:var(--pv-brown-3)}
+.pv-card{position:static;width:100%;padding:0;background:none;box-shadow:none;color:var(--pv-brown);border-radius:0}
+.pv-card .row{grid-template-columns:24px minmax(0,1fr)}
+.pv-card .send-row{flex-direction:column;align-items:stretch;gap:var(--s-3);margin-top:var(--s-5)}
+.pv-card .send{justify-content:space-between}
+.pv-card .send-note{max-width:none;text-align:center;font-size:12px;line-height:1.5}
+.pv-card .ok{padding:var(--s-5) 0;text-align:center}
+.pv-card .ok h3{font-size:clamp(28px,2.4vw,40px)}
+.pv-tag-cap{position:absolute;right:calc(var(--s-5) + var(--fab) + var(--s-4));bottom:clamp(20px,3.4vh,36px);color:rgba(255,255,255,.75);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* ---------- the cursor that says what a click will do ---------- */
+.pv-cur{position:fixed;left:0;top:0;z-index:301;pointer-events:none;width:72px;height:72px;border-radius:50%;background:var(--pv-cream);color:var(--pv-brown);
+  display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+html.pv-cur-on .cur,html.pv-cur-on .cur-ring,html.pv-lens .cur,html.pv-lens .cur-ring{opacity:0}
+
+/* ---------- phones and narrow tablets ---------- */
+@media (max-width:900px){
+  .pv-h-top{top:calc(var(--hdr) + 18px)}
+  .pv-h-cap{display:none}
+  .pv-h-sub{left:var(--pad);bottom:auto;top:calc(var(--hdr) + 46px)}
+  .pv-h-hint{left:50%;right:auto;bottom:clamp(32px,6svh,56px);transform:translateX(-50%);flex-direction:column;gap:var(--s-3);white-space:nowrap}
+  .pv-h-hint i{width:1px;height:36px;order:2}
+  .pv-h-hint i::after{transform:translateY(-100%);animation-name:pvHintV}
+  @keyframes pvHintV{to{transform:translateY(100%)}}
+  .pv-open-dim{background:linear-gradient(0deg,rgba(23,10,4,.94) 0%,rgba(23,10,4,.7) 44%,rgba(23,10,4,.1) 74%)}
+  .pv-open-t{top:auto;width:auto;right:0;align-content:end;padding:0 var(--pad) clamp(64px,11svh,96px)}
+  .pv-gh{font-size:clamp(56px,17vw,104px)}
+  .pv-open-cap{top:calc(var(--hdr) + 10px);bottom:auto;right:var(--pad);left:var(--pad);text-align:right}
+
+  .pv-map{height:auto}
+  .pv-map-view{position:relative;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
+  .pv-map-art{position:relative;inset:auto;height:min(70svh,600px);margin-top:var(--hdr)}
+  .pv-pin{width:44px;height:60px;margin:-60px 0 0 -22px}
+  .pv-lm-t,.pv-lm.r3 .pv-lm-t{font-size:23px}
+  .pv-rd-t{font-size:15px}
+  .pv-plot-t{font-size:44px}
+  .pv-lm[data-site=royal],.pv-m-parcels [data-site=royal]{display:none}
+  .pv-map-ui{position:static;width:auto;order:2;padding:var(--s-7) var(--pad) var(--sec)}
+  .pv-map-ui h2{font-size:clamp(40px,11vw,64px)}
+  .pv-map-key li{grid-template-columns:96px minmax(0,1fr)}
+
+  /* 03 · the lift on a phone: the same ride as on a wide screen. The view fills the screen, the floor's name and sizes
+     stand at its foot, and three marks at the top say which floor you are on */
+  html.pv-motion .pv-lift-view{min-height:560px}
+  html.pv-motion .pv-lp{will-change:transform;box-shadow:0 26px 60px -6px rgba(10,4,1,calc(.6 * var(--seam,0)))}
+  html.pv-motion .pv-lp::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:3;height:2px;background:var(--pv-cream);box-shadow:0 0 22px 3px rgba(255,214,160,.45);opacity:var(--seam,0);pointer-events:none}
+  html.pv-motion .pv-lp img{object-position:50% 40%}
+  html.pv-motion .pv-lp figcaption{left:var(--pad);right:var(--pad);top:calc(var(--hdr) + 44px);bottom:auto}
+  html.pv-motion .pv-lift-dim{background:linear-gradient(0deg,rgba(23,10,4,.96) 0%,rgba(23,10,4,.82) 30%,rgba(23,10,4,.2) 56%,rgba(23,10,4,0) 66%),linear-gradient(180deg,rgba(23,10,4,.62),rgba(23,10,4,0) 26%)}
+  html.pv-motion .pv-lift-ui{left:0;right:0;top:0;bottom:0;width:auto;grid-template-rows:1fr;padding:0 var(--pad) var(--pin-bot)}
+  html.pv-motion .pv-lift-k{position:absolute;left:var(--pad);top:calc(var(--hdr) + 16px)}
+  html.pv-motion .pv-floors{align-items:end}
+  html.pv-motion .pv-fl h3{font-size:clamp(46px,13.4vw,66px);margin:var(--s-3) 0 var(--s-4)}
+  html.pv-motion .pv-fl p{font-size:15px;line-height:1.5}
+  html.pv-motion .pv-fl dl{margin-top:var(--s-5);gap:var(--s-6)}
+  html.pv-motion .pv-fl dd{font-size:18px}
+  html.pv-motion .pv-shaft{display:none}
+  html.pv-motion .pv-lift-steps{left:auto;right:var(--pad);top:calc(var(--hdr) + 20px);bottom:auto}
+  html.pv-motion .pv-lift-steps li{width:14px}
+  html.pv-motion .pv-lift-steps li.on{width:32px}
+  /* without motion the three floors stand one under another */
+  html:not(.pv-motion) .pv-lift-view{height:auto;min-height:0;overflow:visible;display:grid}
+  html:not(.pv-motion) .pv-lift-pics,html:not(.pv-motion) .pv-lift-ui,html:not(.pv-motion) .pv-floors{display:contents}
+  html:not(.pv-motion) .pv-lift-dim,html:not(.pv-motion) .pv-shaft,html:not(.pv-motion) .pv-lift-steps{display:none}
+  html:not(.pv-motion) .pv-lift-k{grid-row:1;padding:clamp(64px,9svh,88px) var(--pad) var(--s-6);color:rgba(243,226,195,.66)}
+  html:not(.pv-motion) .pv-lp{position:relative;inset:auto;aspect-ratio:4/5}
+  html:not(.pv-motion) .pv-lp:nth-child(1){grid-row:2}html:not(.pv-motion) .pv-lp:nth-child(2){grid-row:4}html:not(.pv-motion) .pv-lp:nth-child(3){grid-row:6}
+  html:not(.pv-motion) .pv-fl:nth-child(1){grid-row:3}html:not(.pv-motion) .pv-fl:nth-child(2){grid-row:5}html:not(.pv-motion) .pv-fl:nth-child(3){grid-row:7}
+  html:not(.pv-motion) .pv-fl{grid-area:auto;padding:var(--s-6) var(--pad) var(--s-8);color:var(--pv-cream)}
+  html:not(.pv-motion) .pv-fl h3{font-size:clamp(48px,14vw,84px)}
+  html:not(.pv-motion) .pv-fl dl{flex-wrap:wrap;gap:var(--s-3) var(--s-6)}
+  html:not(.pv-motion) .pv-lp figcaption{right:auto;left:var(--pad);bottom:var(--s-4)}
+
+  /* 04 · every home on a phone: the drawing stays pinned under the header while the homes, grouped by floor, pass under it;
+     choosing one changes the drawing in place */
+  .pv-plans-h{grid-template-columns:1fr;row-gap:var(--s-5)}
+  .pv-plans-h h2{font-size:clamp(44px,12vw,72px)}
+  .pv-plans .wrap{display:flex;flex-direction:column}
+  .pv-plans-h{order:0}
+  .pv-sheet{order:1;position:sticky;top:var(--hdr);z-index:3;margin:var(--s-6) calc(var(--pad) * -1) 0;padding:var(--s-3) var(--pad) var(--s-4);background:var(--pv-plan);box-shadow:0 18px 22px -18px rgba(58,32,18,.35);
+    grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pic pic" "d d";row-gap:var(--s-3)}
+  .pv-sheet-pic{grid-area:pic;order:0;height:min(26svh,220px);padding:8px;outline-offset:-6px}
+  .pv-sheet-d{grid-area:d;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:var(--s-4)}
+  .pv-sh-k{grid-column:1/-1}
+  .pv-sheet-code{grid-column:1;font-size:clamp(30px,9vw,40px);margin:4px 0 0}
+  .pv-sh-dl{grid-column:2;grid-row:2/4;display:flex;gap:var(--s-4);border:0}
+  .pv-sh-dl div{display:grid;gap:2px;padding:0;border:0;text-align:right}
+  .pv-sh-dl div:last-child{display:none}
+  .pv-sh-dl dt{font-size:9px;letter-spacing:.16em}
+  .pv-sh-dl dd{font-size:14px}
+  .pv-sh-dl dd b{font-size:24px}
+  .pv-sh-open{grid-column:1;margin-top:var(--s-3);font-size:11px}
+  .pv-elev{order:2;margin-top:var(--s-5);border-bottom:0}
+  .pv-ev-head{display:none}
+  .pv-ev-floor{display:flex;flex-wrap:wrap;gap:8px;padding:var(--s-5) 0 var(--s-6)}
+  .pv-ev-floor:first-of-type{border-top:1px solid var(--line-d2)}
+  .pv-ev-name{width:100%;padding:0 0 var(--s-2)}
+  .pv-ev-name span{display:block}
+  .pv-ev-cell{display:contents}
+  .pv-ev-cell.is-none{display:none}
+  .pv-u{height:40px;padding:0 13px}
+  .pv-u b{line-height:40px;font-size:13.5px}
+
+  /* 05 · inside the gate on a phone: the masterplan fills the screen and the camera flies down to each place in turn;
+     the place itself comes up in a print above its name */
+  html.pv-motion .pv-tour-view{min-height:560px}
+  html.pv-motion .pv-tour-dim{background:linear-gradient(0deg,rgba(23,10,4,.95) 0%,rgba(23,10,4,.78) 28%,rgba(23,10,4,0) 52%),linear-gradient(180deg,rgba(23,10,4,.6),rgba(23,10,4,0) 22%)}
+  html.pv-motion .pv-tour-ui{left:0;right:0;top:0;bottom:0;width:auto;align-content:end;padding:0 var(--pad) var(--pin-bot)}
+  html.pv-motion .pv-stop{align-self:end;position:relative}
+  html.pv-motion .pv-stop h2,html.pv-motion .pv-stop h3{font-size:clamp(42px,12.4vw,62px);margin:var(--s-3) 0 var(--s-3)}
+  html.pv-motion .pv-stop p{font-size:15px;line-height:1.5}
+  html.pv-motion .pv-stop .pv-ulink{margin-top:var(--s-4)}
+  html.pv-motion .pv-stop-pic{position:absolute;left:0;bottom:calc(100% + 18px);width:min(62vw,280px);margin:0;border:3px solid var(--pv-cream);border-radius:2px;box-shadow:0 24px 40px -16px rgba(0,0,0,.7)}
+  html.pv-motion .pv-tour-cap{left:var(--pad);right:auto;top:calc(var(--hdr) + 16px)}
+  html.pv-motion .pv-tour-steps{left:auto;right:var(--pad);top:calc(var(--hdr) + 20px);bottom:auto}
+  html.pv-motion .pv-tour-steps li{width:14px}
+  html.pv-motion .pv-tour-steps li.on{width:32px}
+  html.pv-motion .pv-spot{width:38px;height:38px;margin:-19px 0 0 -19px}
+  /* without motion: the masterplan pans under a finger above its three places */
+  html:not(.pv-motion) .pv-tour-view{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
+  html:not(.pv-motion) .pv-tour-pan{position:relative;inset:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;order:0}
+  html:not(.pv-motion) .pv-tour-pan::-webkit-scrollbar{display:none}
+  html:not(.pv-motion) .pv-tour-cam{position:relative;--mh:min(56svh,440px);height:var(--mh);width:calc(var(--mh) * 2.2161);will-change:auto}
+  html:not(.pv-motion) .pv-tour-dim,html:not(.pv-motion) .pv-tour-steps{display:none}
+  html:not(.pv-motion) .pv-tour-cap{position:static;padding:var(--s-3) var(--pad) 0;order:1}
+  html:not(.pv-motion) .pv-tour-ui{position:static;width:auto;display:block;padding:var(--s-6) var(--pad) clamp(64px,9svh,88px);order:2}
+  html:not(.pv-motion) .pv-stop+.pv-stop{margin-top:var(--s-8);padding-top:var(--s-7);border-top:1px solid rgba(243,226,195,.18)}
+  html:not(.pv-motion) .pv-stop h2,html:not(.pv-motion) .pv-stop h3{font-size:clamp(48px,14vw,84px)}
+
+  .pv-media-h{grid-template-columns:minmax(0,1fr)}
+  .pv-media-h h2{font-size:clamp(44px,13vw,80px);margin-bottom:var(--s-4)}
+  .pv-reels{--cw:68vw;gap:var(--s-5)}
+
+  .pv-tag{display:block}
+  .pv-tag-in{grid-template-columns:minmax(0,1fr);gap:var(--s-8,72px)}
+  .pv-tag-t h2{font-size:clamp(44px,12.4vw,96px)}
+  .pv-hang{justify-self:center;width:min(400px,100%)}
+  .pv-string{height:120px}
+  .pv-tag-cap{position:static;padding:var(--s-6) var(--pad) 0}
+  .pv-cur{display:none}
+  /* phones: a shorter hand over from the map to the lift */
+  .pv-map-ui{padding-bottom:clamp(64px,9svh,88px)}
+}
+@media (max-width:420px){
+  .pv-card .row input{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pv-h-hint i::after,.pv-rd-p,.pv-pin-rot,.pv-pin-base i,.pv-mi-play::before,.pv-spot::before{animation:none}
+  .pv-rd-p{display:none}
+}
+/* reduced motion on a wide screen: nothing is pinned. The lift lists its floors, the tour its places under the plan */
+@media (min-width:901px) and (prefers-reduced-motion:reduce){
+  .pv-lift-view{height:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+  .pv-lift-pics,.pv-lift-ui,.pv-floors{display:contents}
+  .pv-lift-dim,.pv-shaft,.pv-lift-steps{display:none}
+  .pv-lift-k{grid-column:1/-1;padding:var(--sec) var(--pv-left) var(--s-6);color:rgba(243,226,195,.66)}
+  .pv-lp{position:relative;inset:auto;aspect-ratio:16/10}
+  .pv-lp:nth-child(1){grid-row:2;grid-column:1}.pv-lp:nth-child(2){grid-row:3;grid-column:2}.pv-lp:nth-child(3){grid-row:4;grid-column:1}
+  .pv-fl{grid-area:auto;align-self:center;padding:var(--s-6) var(--pv-left)}
+  .pv-fl:nth-child(1){grid-row:2;grid-column:2}.pv-fl:nth-child(2){grid-row:3;grid-column:1}.pv-fl:nth-child(3){grid-row:4;grid-column:2}
+  .pv-fl h3{font-size:clamp(44px,4vw,80px)}
+  .pv-tour-view{height:auto;min-height:0;overflow:visible}
+  .pv-tour-pan{position:relative;inset:auto}
+  .pv-tour-cam{position:relative;width:100%;height:auto;aspect-ratio:1928/870;will-change:auto}
+  .pv-tour-dim,.pv-tour-steps{display:none}
+  .pv-tour-ui{position:static;width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-content:start;
+    padding:var(--s-8) var(--pv-left) var(--sec)}
+  .pv-stop{grid-area:auto;align-self:start}
+  .pv-stop h2,.pv-stop h3{font-size:clamp(40px,3.4vw,68px)}
+  .pv-stop p{font-size:17px}
+}

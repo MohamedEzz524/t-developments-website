@@ -1,0 +1,13 @@
+{
+  "name": "T Developments",
+  "short_name": "T Developments",
+  "description": "Montro Residence, Pavia and Elite West in Sheikh Zayed, by T Developments.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#0F1013",
+  "theme_color": "#0F1013",
+  "icons": [
+    { "src": "assets/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "assets/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

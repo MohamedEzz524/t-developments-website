@@ -1,0 +1,55 @@
+# T Developments: server settings for Apache hosting (Hostinger, cPanel and similar).
+# Netlify and Cloudflare Pages read _headers instead; other hosts: copy the same rules into their settings.
+
+ErrorDocument 404 /404.html
+Options -Indexes
+AddDefaultCharset utf-8
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Always on HTTPS, one address. Uncomment once the certificate is live.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Text is sent compressed
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# Caching. Pages are checked on every visit, so a new version shows at once.
+# Styles and scripts carry ?v= in their links: a change gets a new number, so browsers may keep them a year.
+# Pictures, films and fonts are kept for 30 days.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|webmanifest|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|mp4|webm|pdf|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Once the whole site is on HTTPS:
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Working files stay private
+<FilesMatch "^(README\.md|\.htaccess|_headers)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(_extra-images|tools)(/|$)

@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=melodrama@300,400&display=swap');
+/* =========================================================
+   T DEVELOPMENTS: PROJECTS (on top of site.css)
+   01 the three names, numbered; what they share is said once, under them
+   02 the three in turn, each announced by a card in its own brochure's dress
+   04 not sure yet: an evening at the pool court, the T's white card held up before it
+   ========================================================= */
+
+/* ---------- 01 · the names ---------- */
+.pj-names a{grid-template-columns:clamp(44px,4.4vw,84px) minmax(0,1fr) 40px}
+.pj-i{align-self:start;padding-top:clamp(18px,2.6svh,30px);font-size:var(--fs-label);font-weight:500;letter-spacing:var(--ls-label);color:var(--d-3);font-variant-numeric:tabular-nums;transition:color .5s}
+.pj-names a.on .pj-i{color:var(--d-1)}
+.pj-st .st{color:var(--d-1)}
+
+/* ---------- 02 · the three: a card in each brochure's dress ---------- */
+.pc-in{flex-direction:row;align-items:center;padding-top:calc(var(--hdr) + 2vh);padding-bottom:clamp(28px,5vh,56px)}
+.pc-bg::after{background:linear-gradient(90deg,rgba(8,9,11,.62) 0%,rgba(8,9,11,.18) 46%,rgba(8,9,11,0) 70%),linear-gradient(180deg,rgba(8,9,11,.5) 0%,rgba(8,9,11,0) 22%)}
+.pc-card{--rule:rgba(15,16,19,.14);--pad:clamp(28px,2.8vw,48px);position:relative;display:flex;flex-direction:column;width:min(480px,100%);padding:var(--pad);box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.pc-card::before,.pc-card::after{content:"";position:absolute;pointer-events:none}
+.pc-card>*{position:relative;z-index:1}
+.pc-n{font-size:var(--fs-label);font-weight:500;letter-spacing:var(--ls-label);font-variant-numeric:tabular-nums}
+.pc-n em{font-style:normal;opacity:.5}
+/* every name sits in the same band: the logos are matched by their area, the word by its capital height, so the three read at one size */
+.pc-card{--nmh:clamp(52px,min(4vw,8.4svh),76px)}
+.pc-card .pc-nm{display:flex;align-items:flex-end;height:var(--nmh);margin:clamp(18px,3vh,30px) 0 0;line-height:1}
+.pc-card .pc-nm img{display:block;width:auto;max-width:100%}
+.pc-card .pc-what{max-width:none;margin:var(--s-4) 0 clamp(18px,3vh,30px);font-size:var(--fs-body);line-height:var(--lh-lead)}
+.pc-card .pc-facts{display:block;border-top:1px solid var(--rule)}
+.pc-card .pc-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);padding:12px 0;border-bottom:1px solid var(--rule)}
+.pc-card .pc-facts dt{font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase}
+.pc-card .pc-facts dd{margin:0;font-size:17px;font-weight:500;letter-spacing:-.005em;text-align:right}
+.pc-card .pc-facts{margin-bottom:clamp(20px,3.4vh,34px)}
+.pc-card .pc-go{display:flex;justify-content:space-between;margin-top:auto}
+.pc-card .pc-go i{width:54px;height:54px}
+
+/* Montro: the T's own white, headed by its two lines */
+.pc-tl{position:relative;display:block;width:72px;height:12px}
+.pc-tl b{position:absolute;left:0;top:0;width:100%;height:5px;background:currentColor}
+.pc-tl b+b{top:9px;width:62%;height:1.5px}
+/* Montro: the brochure's swan cover, its red #BD202C deepened, the MR mark and the names in its capitals */
+.pc-m .pc-card{--rule:rgba(240,226,205,.28);color:#F0E2CD;background:#BD202C url(../img/p/montro/brand/swan-damask-m.webp) 40% 30%/cover no-repeat}
+.pc-m .pc-card::before{inset:0;background:linear-gradient(160deg,rgba(150,14,22,.35),rgba(90,8,15,.72))}
+.pc-m .pc-nm img{height:calc(var(--nmh) * 1.15)}
+.pc-m .pc-n,.pc-m .pc-facts dt{color:rgba(240,226,205,.7)}
+.pc-m .pc-what{color:rgba(240,226,205,.9)}
+.pc-m .pc-facts dd{color:#F9EBD7;font-family:'Marcellus','Optima',Georgia,serif;font-weight:400;font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.pc-m .pc-go{color:#F0E2CD}
+.pc-m .pc-go i{background:#F0E2CD;color:#BD202C}
+
+/* Pavia: the brochure's terracotta leather, a cream rule inside its edge, the name in foil */
+.pc-p .pc-card{--rule:rgba(243,226,195,.26);color:#F3E2C3;background:#8E4A22 url(../img/p/pavia/map-leather.webp) 0 30%/auto 210% no-repeat}
+.pc-p .pc-card::before{inset:12px;border:1px solid rgba(243,226,195,.42)}
+.pc-p .pc-nm img{height:var(--nmh);filter:brightness(0) invert(1) sepia(.42) saturate(1.3) brightness(.97)}
+.pc-p .pc-n,.pc-p .pc-facts dt{color:rgba(243,226,195,.68)}
+.pc-p .pc-what,.pc-p .pc-facts dd{color:rgba(243,226,195,.94)}
+.pc-p .pc-facts dd{font-family:'Melodrama','Didot','Bodoni MT',Georgia,serif;font-weight:400;font-size:20px;letter-spacing:.01em}
+.pc-p .pc-go{color:#F3E2C3}
+.pc-p .pc-go i{background:#F3E2C3;color:#3A2012}
+
+/* Elite West: the brochure's red with its double gold rule, the name in cream */
+.pc-e .pc-card{--rule:rgba(232,203,141,.3);background:#8A2118;color:#FAEBD6}
+.pc-e .pc-card::before{inset:10px;border:1px solid #C8974A}
+.pc-e .pc-card::after{inset:15px;border:1px solid rgba(200,151,74,.45)}
+.pc-e .pc-nm img{height:calc(var(--nmh) * .84)}
+.pc-e .pc-n,.pc-e .pc-facts dt{color:#E8CB8D}
+.pc-e .pc-what{color:rgba(250,235,214,.88)}
+.pc-e .pc-facts dd{color:#FAEBD6}
+.pc-e .pc-facts dd{font-family:'Gilda Display','Didot','Bodoni MT',Georgia,serif;font-weight:400;font-size:19px}
+.pc-e .pc-go{color:#FAEBD6}
+.pc-e .pc-go i{background:#FAEBD6;color:#8A2118}
+
+/* ---------- 03 · find your size: the reading on the left, the drawing itself on its paper on the right ---------- */
+.fs-stage{grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:none;grid-template-areas:none;column-gap:clamp(32px,5vw,96px);align-items:center}
+.fs-side{display:flex;flex-direction:column;min-width:0}
+.fs-num,.fs-track,.fs-res,.fs-plan{grid-area:auto}
+.fs-n{font-size:clamp(64px,min(5.6vw,11svh),112px)}
+.fs-res{align-self:stretch;margin-top:clamp(28px,5vh,52px);padding-top:0;border-top:0}
+.fs-p{color:var(--l-3)}
+.fs-code{margin:var(--s-3) 0 clamp(16px,3vh,28px);font-size:clamp(40px,min(3.8vw,8svh),72px)}
+.fs-dl{border-top:1px solid var(--line-d2)}
+.fs-dl div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);padding:11px 0;border-bottom:1px solid var(--line-d2)}
+.fs-dl div[hidden]{display:none}
+.fs-dl dt{font-size:var(--fs-label);font-weight:500;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--l-3)}
+.fs-dl dd{margin:0;font-size:17px;font-weight:500;color:var(--l-1)}
+.fs-dl dd b{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.fs-links{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-6);margin-top:clamp(20px,3.4vh,32px)}
+.fs-links .ulink{color:var(--l-1)}
+.fs-plan{aspect-ratio:auto;height:clamp(380px,64svh,680px);padding:clamp(18px,2vw,34px);border-radius:4px;outline:1px solid rgba(15,16,19,.1);outline-offset:-10px;
+  box-shadow:0 1px 0 rgba(15,16,19,.06),0 40px 70px -40px rgba(15,16,19,.35);transition:background-color .5s,outline-color .5s}
+.fs-plan:hover{outline-color:rgba(15,16,19,.3)}
+.fs-plan img{position:relative;inset:auto;display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:900px){
+  .fs-stage{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .fs-side{display:contents}
+  /* on a phone the code sits right under the line, so a slide shows what it landed on before the drawing; the details follow */
+  .fs-res{display:contents}
+  .fs-num{order:1}.fs-track{order:2;margin-bottom:var(--s-5)}.fs-p{order:3}.fs-code{order:4;margin:6px 0 var(--s-4)}.fs-plan{order:5;height:min(46svh,380px)}.fs-dl{order:6;margin-top:var(--s-5)}.fs-links{order:7}
+  .fs-n{font-size:clamp(72px,22vw,110px)}
+  .fs-code{font-size:clamp(36px,10vw,52px)}
+}
+/* ---------- 04 · ask: the home page's closing scene, the same picture swap, the same card ---------- */
+.cta{position:relative;overflow:hidden;background:var(--ink);color:var(--d-2);padding:var(--sec) 0 calc(var(--sec) * .8);min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;box-shadow:0 -2px 0 var(--ink)}
+.cta-bg{position:absolute;left:0;right:0;top:-8%;bottom:-8%}
+.cta-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.3s var(--ease),transform 3.2s var(--ease)}
+.cta-bg img.on{opacity:1;transform:scale(1)}
+.cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--shade),.94) 0%,rgba(var(--shade),.72) 44%,rgba(var(--shade),.3) 100%),linear-gradient(0deg,rgba(var(--shade),.75),rgba(var(--shade),0) 45%),linear-gradient(180deg,var(--ink-2) 0%,rgba(20,21,23,0) 22%)}
+.cta-in{position:relative;z-index:1;width:100%}
+.cta-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+.cta-l{grid-column:1/7;display:flex;flex-direction:column}
+.cta-h{font-size:var(--fs-h1);color:var(--d-1)}
+.cta-h .muted{color:var(--d-3)}
+.cta-l>p{margin-top:var(--s-5);max-width:400px;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--d-2)}
+.reach{display:grid;grid-template-columns:auto 1fr 1fr;gap:var(--s-4) var(--s-6);align-items:end;margin-top:var(--s-8);padding-top:var(--s-5);border-top:1px solid var(--line)}
+.reach .lbl{display:block;color:var(--d-3);margin-bottom:var(--s-2)}
+.reach .hot{font-size:var(--fs-num-m);font-weight:300;letter-spacing:var(--ls-num);line-height:.9;color:var(--d-1)}
+.reach a:not(.hot),.reach p{font-size:var(--fs-body);color:var(--d-2)}
+.reach a:not(.hot){border-bottom:1px solid var(--line-2)}
+.cta .cta-card{grid-column:7/13}
+@media (max-width:900px){
+  .pj-names a{grid-template-columns:30px minmax(0,1fr) 18px}
+  .pj-names .arrow{grid-row:auto;grid-column:auto}
+  .pj-i{padding-top:14px}
+  .pc-in{align-items:flex-end;padding-bottom:var(--pin-bot,28px)}
+  .pc-bg::after{background:linear-gradient(180deg,rgba(8,9,11,.5) 0%,rgba(8,9,11,0) 24%,rgba(8,9,11,.35) 60%,rgba(8,9,11,.7))}
+  .pc-card{--pad:22px;width:100%;padding:22px 22px 20px}
+  .pc-card .pc-nm{margin-top:14px}
+  .pc-card{--nmh:44px}
+  .pc-card .pc-what{margin:10px 0 14px;font-size:14px}
+  .pc-card .pc-facts div{padding:9px 0}
+  .pc-card .pc-facts>div:nth-child(3){display:flex}
+  .pc-card .pc-facts dd{font-size:15px}
+  .pc-card .pc-facts{margin-bottom:16px}
+  .pc-card .pc-go i{width:46px;height:46px}
+  .cta-l,.cta .cta-card{grid-column:1/-1}
+  .cta .cta-card{margin-top:var(--s-7)}
+  .reach{grid-template-columns:1fr 1fr}
+  .reach>div:first-child{grid-column:1/-1}
+  .send-row{flex-wrap:wrap}
+
+}
+
+/* ---------- phones ---------- */
+@media (max-width:640px){
+  /* 01: the title breaks evenly, every name stays on one line, and the two resting names stay readable while the third has the photograph */
+  .pj-h1{text-wrap:balance}
+  .pj-nm{font-size:clamp(46px,15vw,96px);white-space:nowrap}
+  .pj-open.hov .pj-nm{opacity:1}
+  .pj-open.hov .pj-names a:not(.on) .pj-nm{background-image:none!important;background-color:rgba(244,245,247,.3);-webkit-text-stroke:0}
+  /* 02: a long fact breaks into two even lines, its label never does */
+  /* 03: the question holds two lines */
+  #fs .head h2,.fs .head h2{font-size:clamp(34px,11.2vw,48px)}
+  .pc-card .pc-facts dt{white-space:nowrap}
+  .pc-card .pc-facts dd{line-height:1.3;text-wrap:balance}
+}

@@ -1,0 +1,27 @@
+# T Developments: headers for Netlify and Cloudflare Pages (Apache hosting reads .htaccess instead)
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/*.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+
+# styles and scripts are linked with ?v=, so a change always gets a new address
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/montro-tour/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/montro-tour/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+/montro-tour/assets/*
+  Cache-Control: public, max-age=2592000

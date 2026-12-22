@@ -1,0 +1,207 @@
+/* =========================================================
+   MONTRO TOUR IN THE T DEVELOPMENTS SYSTEM
+   Loaded after styles.css. The tour keeps its layout and its moves; its look comes from the site
+   (assets/css/site.css): Satoshi, the ink / graphite / mist / paper palette, the nav's dark glass
+   for everything that floats over the scene, paper for the sheets that hold details, round pills,
+   labels at 11px with .16em tracking, buttons at 12px bold with .14em.
+   The four home-type colours (TYPE_COLOR in app.js) stay: they are data, not decoration.
+   ========================================================= */
+:root {
+  --t-ink-0: #08090B; --t-ink: #0F1013; --t-ink-2: #141517; --t-graphite: #2D3037; --t-slate: #4A4E56;
+  --t-steel: #6F747A; --t-arch: #9BA2AA; --t-mist: #DBDEE3; --t-paper: #E6E8EB; --t-white: #F4F5F7;
+  --t-l3: #5E636A; --t-shade: 8, 9, 11;
+  --t-glass: rgba(var(--t-shade), .72);
+  --t-glass-line: rgba(255, 255, 255, .12);
+  --t-glass-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 14px 40px -12px rgba(0, 0, 0, .55);
+  --t-on: rgba(219, 222, 227, .08);
+  --t-ease: cubic-bezier(.16, 1, .3, 1);
+
+  /* the tour's own tokens, pointed at the site's */
+  --red: var(--t-ink-2); --red-2: var(--t-ink-2); --red-deep: var(--t-ink);
+  --cream: var(--t-mist); --cream-2: var(--t-arch);
+  --paper: var(--t-paper); --ink: var(--t-ink-2); --muted: var(--t-l3); --gold: var(--t-steel);
+  --line: rgba(20, 21, 23, .14);
+  --pearl: var(--t-glass); --pearl-solid: var(--t-ink-2); --pearl-edge: var(--t-glass-line);
+  --pearl-shadow: var(--t-glass-shadow);
+  --go: var(--t-ink-2);
+  --display: 'Satoshi', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --body: 'Satoshi', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --ease: var(--t-ease);
+}
+body { background: var(--t-ink); color: var(--t-mist); }
+::selection { background: var(--t-mist); color: var(--t-ink); }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+h2, h3, h4 { font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+.flash { background: var(--t-ink); }
+.layer--pano { background: var(--t-ink); }
+
+/* ---------- labels and buttons: the site's two small styles ---------- */
+.kicker, .nav__cur small, .menu__h, .ctl__h, .dock__lab, .dock__now small, .fvbar__lab, .uc__k, .uc__tiles small,
+.uc__row, .fvc__plan span, .fvc__rooms summary, .p-crumbs, .ufacts dt, .urooms caption, .rtable th, .mcard small,
+.dist i, .astats, .partners small, .form label, .bv__ttl small, .minimap__cap, .s-label small, .uplan span, .ctl__tab {
+  font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+}
+.kicker { color: var(--t-l3); }
+.btn, .uc__btn, .cta, .nav__back, .saved, .bv__hint, .seg button {
+  font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* ---------- everything that floats over the scene: the nav's dark glass ---------- */
+.pill, .s-build__tag, .s-pano, .s-label, .s-amenity, .ctl__tab, .ctl__body, .dock, .minimap, .hint, .tip,
+.bv__floors, .bv__hint, .fvbar, .menu {
+  background: var(--t-glass); border: 0; box-shadow: var(--t-glass-shadow); color: var(--t-mist);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+.menu { background: rgba(var(--t-shade), .88); }
+.tip { background: rgba(var(--t-shade), .9); color: var(--t-mist); }
+.tip span, .s-build__txt small, .menu button small, .menu__h, .ctl__h, .dock__lab, .fvbar__lab, .nav__cur small,
+.bv__floors button small, .bv__ttl small, .sw small, .menu svg, .ctl__tab svg { color: var(--t-arch); }
+.dock__now small { color: var(--t-arch); }
+.hint svg { color: var(--t-white); }
+
+/* the pills: round, as on the site */
+.pill { border-radius: 100px; }
+.top .pill.nav, .tools, .saved, .dock, .fvbar { border-radius: 100px; }
+.ctl__tab, .ctl__body, .menu, .bv__floors, .minimap, .tip { border-radius: 20px; }
+.hint, .bv__hint, .s-label { border-radius: 100px; }
+.minimap img { border-radius: 16px; }
+
+/* hover and pressed, on glass */
+.nav__back:hover, .nav__cur:hover, .nav__cur[aria-expanded="true"], .tool:hover, .dock__arrow:hover,
+.menu button:hover, .menu a:hover { background: var(--t-on); color: var(--t-white); }
+.nav__back { border-right-color: var(--t-glass-line); }
+.tool, .round { color: var(--t-mist); border-radius: 100px; }
+.tool:hover, .round:hover { color: var(--t-white); }
+.tool[aria-pressed="true"], .round[aria-pressed="true"] { background: var(--t-mist); color: var(--t-ink); }
+.saved i { background: rgba(219, 222, 227, .12); border-radius: 100px; }
+.saved.has-items i { background: var(--t-mist); color: var(--t-ink); }
+.saved svg { color: var(--t-mist); }
+.saved.has-items svg { fill: var(--t-mist); }
+
+/* the one call to action in the bar: the site's white Enquire pill */
+.cta { border-radius: 100px; background: var(--t-white); color: #000; box-shadow: none; }
+.cta:hover { filter: none; background: var(--t-mist); }
+.round--red { background: var(--t-white); color: #000; box-shadow: var(--t-glass-shadow); }
+.round--red:hover { color: #000; filter: none; background: var(--t-mist); }
+
+/* the T Developments mark, back to the house */
+.tlogo { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 16px; color: var(--t-white); }
+.tlogo svg { width: 40px; height: 21px; fill: currentColor; stroke: none; }
+.tlogo span { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; line-height: 1.05; }
+
+/* menu */
+.menu__col + .menu__col { border-left-color: var(--t-glass-line); background: rgba(255, 255, 255, .02); }
+.menu button, .menu a { border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--t-mist); }
+.menu button.is-on { background: var(--t-mist); color: var(--t-ink); }
+.menu button.is-on small, .menu button.is-on svg { color: var(--t-slate); }
+.menu__code, .menu__code--hotel, .menu__code--soon { border-radius: 100px; background: rgba(219, 222, 227, .14); color: var(--t-white); font-weight: 700; }
+.menu button.is-on .menu__code { background: var(--t-ink-2); }
+.menu__panos button { border-radius: 12px; }
+.menu__panos button.is-on { box-shadow: inset 0 0 0 2px var(--t-mist); }
+
+/* controls tab: switches in the site's pill style */
+.ctl:not(.is-closed) .ctl__tab { background: var(--t-mist); color: var(--t-ink); }
+.ctl:not(.is-closed) .ctl__tab svg { color: var(--t-ink); }
+.sw { border-radius: 12px; background: rgba(219, 222, 227, .05); border: 1px solid var(--t-glass-line); color: var(--t-mist); }
+.sw[aria-pressed="true"] { background: rgba(219, 222, 227, .1); border-color: rgba(219, 222, 227, .32); }
+.sw em { background: rgba(219, 222, 227, .2); }
+.sw[aria-pressed="true"] em { background: var(--c, var(--t-mist)); }
+.sw i { background: var(--c, var(--t-arch)); }
+
+/* dock, floor bar, floor list: chips on glass, the chosen one white */
+.dock__b, .fvbar button, .bv__floors button { border-radius: 100px; background: rgba(219, 222, 227, .06); border: 1px solid var(--t-glass-line); color: var(--t-mist); }
+.dock__b:hover, .dock__b.is-hot, .fvbar button[aria-current], .bv__floors button.is-hot, .bv__floors button:hover:not(:disabled) {
+  background: var(--t-mist); color: var(--t-ink); border-color: var(--t-mist);
+}
+.fvbar button:hover:not(:disabled):not([aria-current]) { background: rgba(219, 222, 227, .14); }
+.fvbar__grp { border-right-color: var(--t-glass-line); }
+.fvbar__fit { color: var(--t-mist); }
+.bv__floors button { border-radius: 14px; }
+.bv__floors button b { border-radius: 100px; background: rgba(219, 222, 227, .12); box-shadow: none; color: var(--t-white); font-weight: 700; }
+.bv__floors button.is-hot b, .bv__floors button:hover:not(:disabled) b { background: var(--t-ink-2); color: var(--t-white); }
+.bv__floors button.is-hot small, .bv__floors button:hover:not(:disabled) small { color: var(--t-slate); }
+.bv__ttl { font-size: 24px; font-weight: 700; letter-spacing: -.03em; color: var(--t-white); }
+
+/* markers in the scene */
+.s-build__code { border-radius: 100px; background: rgba(219, 222, 227, .16); color: var(--t-white); font-weight: 700; }
+.s-build--hotel .s-build__code, .s-build--soon .s-build__code { background: rgba(219, 222, 227, .16); }
+.s-build__txt b { font-weight: 700; color: var(--t-white); }
+.s-build.is-hot .s-build__tag, .s-build.is-sel .s-build__tag { background: var(--t-mist); color: var(--t-ink); }
+.s-build.is-hot .s-build__txt b, .s-build.is-sel .s-build__txt b { color: var(--t-ink); }
+.s-build.is-hot .s-build__code, .s-build.is-sel .s-build__code { background: var(--t-ink-2); color: var(--t-white); }
+.s-build.is-hot small, .s-build.is-sel small { color: var(--t-slate); }
+.s-pano, .s-amenity { color: var(--t-white); }
+.s-pano:hover, .s-amenity:hover, .s-amenity:focus-visible { background: var(--t-mist); color: var(--t-ink); }
+.s-label { color: var(--t-white); font-weight: 500; }
+.s-label small { color: var(--t-arch); }
+.s-walk:hover .s-walk__ring { background: rgba(219, 222, 227, .9); color: var(--t-ink); }
+.minimap__dots i { border-color: var(--t-ink-2); }
+.minimap__dots i.is-on { background: var(--t-white); border-color: var(--t-ink-2); box-shadow: 0 0 0 4px rgba(219, 222, 227, .35); }
+.bvf.is-hot { fill: rgba(219, 222, 227, .32); }
+.fvl { stroke: rgba(8, 9, 11, .82); font-weight: 700; }
+
+/* ---------- sheets that hold details: the site's paper ---------- */
+.panel, .fvcard, .modal__panel { background: var(--t-paper); color: var(--t-ink-2); border: 0; }
+.panel { border-radius: 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.fvcard { border-radius: 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.fvcard::before { background: var(--t-ink-2); height: 2px; }
+.modal__panel { border-radius: 24px; }
+.modal__scrim { background: rgba(var(--t-shade), .7); }
+.panel__close { border-radius: 100px; background: transparent; border: 1px solid rgba(20, 21, 23, .26); color: var(--t-ink-2); }
+.panel__close:hover { background: var(--t-ink-2); color: var(--t-white); }
+.fvcard h3 { font-size: 30px; font-weight: 700; letter-spacing: -.04em; }
+.p-head h2 { font-size: 32px; }
+.p-head p, .p-text { color: var(--t-slate); }
+.p-crumbs button { color: var(--t-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.uc__ic { border-radius: 100px; background: transparent; border: 1px solid rgba(20, 21, 23, .2); }
+.uc__star.is-on { color: var(--t-ink-2); }
+.uc__star.is-on svg { fill: var(--t-ink-2); }
+.uc__tiles div, .uc__row, .fvc__plan, .uplan, .ufacts, .plate { border-radius: 16px; background: var(--t-white); border-color: rgba(20, 21, 23, .1); }
+.uc__tiles svg { color: var(--t-steel); }
+.uc__tiles b, .ufacts dd { font-weight: 700; letter-spacing: -.03em; color: var(--t-ink-2); }
+.uc__chip { border-radius: 100px; }
+.btn, .uc__btn { height: 48px; border-radius: 100px; background: transparent; border: 1px solid rgba(20, 21, 23, .26); color: var(--t-ink-2); box-shadow: none; }
+.btn:hover, .uc__btn:hover { filter: none; background: var(--t-ink-2); color: var(--t-white); border-color: var(--t-ink-2); }
+.btn--solid, .uc__btn--go { background: var(--t-ink-2); color: var(--t-white); border-color: var(--t-ink-2); box-shadow: none; }
+.btn--solid:hover, .uc__btn--go:hover { background: var(--t-graphite); border-color: var(--t-graphite); }
+.fvc__nav button:hover { color: var(--t-ink-2); text-decoration: underline; }
+.seg { border-radius: 100px; background: rgba(20, 21, 23, .07); }
+.seg button { border-radius: 100px; font-size: 11px; }
+.seg button[aria-selected="true"] { background: var(--t-ink-2); color: var(--t-white); }
+.chip { border-radius: 100px; border-color: rgba(20, 21, 23, .2); }
+.p-note { border-radius: 16px; background: var(--t-white); color: var(--t-slate); }
+.ulist button:hover, .ulist button.is-hot, .rtable tbody tr:hover { background: rgba(20, 21, 23, .05); }
+.ulist__id { font-weight: 700; }
+.ulist__a { color: var(--t-ink-2); font-weight: 700; }
+.rfilters select, .form input { border-radius: 12px; background: var(--t-white); border-color: rgba(20, 21, 23, .16); font-family: var(--body); }
+.form input:focus { border-color: var(--t-ink-2); }
+.form__status { color: var(--t-ink-2); }
+.form h3 { font-size: 30px; }
+.ulabel { fill: var(--t-ink-2); font-weight: 700; }
+.mcard, .mhero, .p-map { border-radius: 16px; }
+.mcard span { font-weight: 700; letter-spacing: -.02em; background: linear-gradient(transparent, rgba(8, 9, 11, .82)); }
+.mcard small { color: var(--t-mist); }
+.dist b, .astats b { font-weight: 700; letter-spacing: -.05em; color: var(--t-ink-2); }
+.facil li::before { background: var(--t-ink-2); }
+.partners { font-weight: 700; letter-spacing: -.02em; color: var(--t-ink-2); }
+.zoom { background: rgba(var(--t-shade), .96); }
+.zoom__x, .zoom__arrow { border-radius: 100px; background: rgba(219, 222, 227, .1); }
+.zoom__arrow:hover, .zoom__x:hover { background: var(--t-mist); color: var(--t-ink); }
+.zoom__cap { font-weight: 500; font-size: 15px; color: var(--t-mist); }
+
+/* ---------- the page curtain: the same dark sheet with the T that passes between the site's pages ---------- */
+.curtain { position: fixed; inset: 0; z-index: 250; background: var(--t-ink); display: grid; place-items: center; pointer-events: none;
+  transform: translateY(0); transition: transform 1.1s cubic-bezier(.87, 0, .13, 1); }
+.curtain svg { width: clamp(64px, 7vw, 110px); fill: url(#chrome); stroke: none; }
+.curtain::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(219, 222, 227, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(219, 222, 227, .045) 1px, transparent 1px); background-size: 64px 64px; background-position: center; }
+.curtain.is-up { transform: translateY(-100%); }
+.curtain.is-down { transform: translateY(100%); transition: none; }
+html.is-embed .curtain { display: none; }
+
+@media (max-width: 760px) {
+  .tlogo { height: 42px; padding: 0 12px; }
+  .tlogo span { display: none; }
+  .tlogo svg { width: 34px; height: 18px; }
+  .panel, .panel.is-wide, .fvcard { border-radius: 24px 24px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .curtain { transition: none; } }
