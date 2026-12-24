@@ -28,6 +28,26 @@ Target: 90+ on mobile for every page. Under 90 now: Home, Montro, Tour, About, E
 
 SEO is 63 to 66 on every page only because of the deliberate `noindex`, which stays while the site is a client preview.
 
+## Motion and flicker (top priority, in progress)
+
+Tested in the built-in browser: a rAF loop scrolls the page at a set speed, logs every frame time, and samples the opacity of every GSAP target in view to catch flashes (opacity drops below 0.3 and comes back within 400 ms).
+
+**Home, desktop (pane visible, 100 Hz screen):** 62 tweens, 32 ScrollTriggers, 6 pins.
+
+| Pass | Speed | FPS | p95 frame | Worst | Frames > 50 ms | Flashes |
+|---|---|---|---|---|---|---|
+| Slow | 14 px/frame | 100 | 10 ms | 10 ms | 0 | 0 |
+| Normal | 25 px/frame | 98 | 10 ms | 50 ms | 0 | 0 |
+| Fast | 80 px/frame | 100 | 10 ms | 10 ms | 0 | 0 |
+| Back up | 80 px/frame | 100 | 10 ms | 10 ms | 0 | 0 |
+
+Findings so far:
+- **F1 (real bug): CSS transition fights GSAP on the recognition rows.** `.rec-row .dest` has `transition: transform .7s` for its hover nudge ([index.html:413](../index.html)). GSAP reveals the same element with `y` ([index.html:1953](../index.html)). Every GSAP frame restarts a 0.7 s CSS transition, so the reveal lags and smears behind the scroll. Fix: move the hover nudge to an inner span, or set the transition only after the reveal finishes.
+- Pins, Lenis and ScrollTrigger refresh hold up on desktop: no jumps or frame spikes on the round trip.
+- The earlier Playwright pass on Press found a 340 ms stall during the load intro on desktop (6 frames over 50 ms). Not yet checked in the built-in browser.
+
+Still to run: mobile timings (the pane went to the background mid-run, so the browser throttled it and the 30 fps it logged doesn't count), the other pages, hover, menu and tap tests, the load intro and page curtain, reduced motion, plus before/after clips.
+
 ## Site-wide issues (every page)
 
 | # | Issue | Effect | Fix |
@@ -77,6 +97,63 @@ Measured in the built-in browser at 375 × 812:
 - **T2 Entering one 360° view downloads 6.5 MB.** About 2.4 MB is the view itself (six 1536 px faces, 300 to 620 KB each). The rest comes from prefetching every linked view 1.5 s later. On a real phone (DPR 2 to 3) it also swaps in the 3072 px `_hi` faces (about 1 MB each), so one view costs about 12 MB on mobile data.
 - **T3** The tour, the building views, the floor plans and the callback form all work. There were no console errors.
 - Fix: re-encode the faces at q80 (1536 px faces should land around 150 to 250 KB), prefetch only the next view and skip it on `saveData` / slow connections, and use `_hi` only on desktop or when the visitor zooms in (D7).
+
+## SEO
+
+### The client's live site today (tajdevelopment.net, read only)
+
+- **Platform:** WordPress 6.8 with the WPResidence real-estate theme, Elementor and WPBakery. English only (`lang="en-US"`). No Arabic version, no hreflang. `/ar/` and `/en/` return 404, and the REST API answers "maintenance mode".
+- **Tags:** no meta description on any page and no Open Graph or Twitter tags. There is no JSON-LD anywhere. Titles are "Page · TAJ DEVELOPMENTS", with typos ("compund montro sheikh zayed"). The home, about and project pages have no H1.
+- **robots.txt** points to `https://taj-realestate.com/sitemap.xml`, an older domain. That file lists `taj-realestate.com` URLs, not tajdevelopment.net. The working sitemap is WordPress core `wp-sitemap.xml`.
+- **The sitemap leaks junk:** 42 pages, most of them theme demo pages (dashboard, PayPal, Stripe, Zillow estimate, sold properties), 6 demo listings ("townhouse-for-sale", "test") and 47 `estate_agent` profiles that look like spam sign-ups.
+- **Mixed content:** the home page pulls Poppins fonts over `http://` from `test.fast-eagle.com` (blocked, 280+ console errors).
+- **Real facts, matching the new site:**
+  - hotline 16702, WhatsApp 0114 800 6052, office 20 West Mall, Sheikh Zayed, since 1995
+  - Chairman Abdelmonem Abou Elaw, CEO Ahmed Abdel Monem
+  - the press stories (Swiss Inn partnership, Al-Ta'meir, El-Motawer)
+  - Facebook `taj.development.eg`, Instagram `tajrealestateegypt`, YouTube `@tajdevelopment2023`
+- **Conflicts with the new site (Sayed to confirm):**
+  - **C1 Email.** The old site uses `info@tajdevelopment.net`; the new site uses `info@tajdevelopments.net` everywhere (59 places). `tajdevelopments.net` has **no mail server** (no MX record), so every mail link on the new site goes nowhere. `tajdevelopment.net` has one. I'll switch to `info@tajdevelopment.net` unless told otherwise.
+  - **C2 Second office.** The old footer also lists "50 Tourist Area, 6th of October". The new site shows only West Mall. Add it?
+  - **C3 WhatsApp.** The old chat widget uses `+20 111 668 0555`, while the old page text and the new site use `+20 114 800 6052`. Which is the sales line?
+  - **C4 Team.** The old home lists "Dr. Ali, Manager"; the new About page shows only the Chairman and CEO. Leave as is?
+
+### The new site today
+
+Already better than the live site on every point:
+- a unique title and description per page
+- exactly one H1 per page (Home's is visually hidden; Elite West's is the logo image with alt text)
+- no skipped heading levels, alt on every `img`, `lang="en"`
+- canonical, OG and Twitter tags, a favicon set
+- `RealEstateAgent` + `WebSite` JSON-LD, `sitemap.xml`
+
+Gaps:
+- **S1** Canonical, OG, JSON-LD and sitemap URLs point at `dahy1.github.io` (G8). The JSON-LD email is the dead `tajdevelopments.net` (C1).
+- **S2** Titles miss the words people search for ("About | T Developments"). Proposed pattern: "Montro Residence, hotel apartments in Sheikh Zayed | T Developments". Only facts already on the page.
+- **S3** Descriptions on Pavia (195 characters) and Montro (173) get cut in results; trim to about 155.
+- **S4** The tour has no H1. The JSON-LD lacks `geo`, `openingHours` (the "Saturday to Thursday, 10 am to 7 pm" already on the page) and the second office (C2). Each project page should carry its own `Residence`/`ApartmentComplex` + `BreadcrumbList`, and press pages a `NewsArticle`.
+- **S5** `robots.txt` says `Disallow: /` and every page has `noindex`. That's right for the preview: it keeps it out of Google while it lives on github.io. It also means Lighthouse SEO can't pass `is-crawlable` on the preview, so I'll measure SEO 100 on a launch build with both removed and report that score separately.
+
+### Keeping old URLs alive at launch (plan for the final host; Pages can't do 301s)
+
+| Old URL (tajdevelopment.net) | New URL | |
+|---|---|---|
+| `/` | `/` | |
+| `/about-us/`, `/about-us-2/` | `/about.html` | 301 |
+| `/contact-us/`, `/call-request/`, `/meeting-request/` | `/contact.html` | 301 |
+| `/property-search/`, `/property-list/`, `/advanced-search/` | `/projects.html` | 301 |
+| `/compound-montro-sheikh-zayed/` | `/montro-residence.html` | 301 |
+| `/compound-pavia-sheikh-zayed/` | `/pavia.html` | 301 |
+| `/elite-west/`, `/elite-west-project/`, `/estate_property/elite-west-compound-copy*/` | `/elite-west.html` | 301 |
+| `/blog-list-no-sidebar/` | `/media.html` | 301 |
+| `/montro-residence-officially-partnered-with-swiss-inn-hotels/` | `/press-swiss-inn.html` | 301 |
+| `/al-tameir-plog/` | `/press-al-tameir.html` | 301 |
+| `/al-tameir-plog-2/` | `/press-el-motawer.html` | 301 |
+| `/privacy-policy-2/`, `/terms-of-user/` | (no page on the new site yet) | needs pages, or 410 |
+| theme demo pages, `/estate_agent/*`, `/estate_property/*` (demo), `/property_area/*`, `/category/*`, `/dashboard-*`, `/stripe/`, `/paypal-processor/` | none | 410 Gone |
+| `taj-realestate.com/*` (old domain) | same mapping on the new domain | 301, if the client still owns it |
+
+At launch: remove `noindex` and `Disallow: /`, point `robots.txt` at the new sitemap, submit it in Search Console, and keep the redirect map for at least a year.
 
 ## Decisions for Sayed
 

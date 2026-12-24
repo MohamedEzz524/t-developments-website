@@ -4,3 +4,5 @@ docs/audit/after/
 docs/audit/*-log.txt
 node_modules/
 docs/lighthouse/**/*.json
+docs/motion/before/
+docs/motion/after/
