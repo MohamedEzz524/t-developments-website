@@ -1,0 +1,99 @@
+# T Developments site: audit (before)
+
+Source: https://dahy1.github.io/t-developments-website/ (repo `Dahy1/t-developments-website`, commit `9eaf79f`).
+Audited 2026-12-25 at 1440, 390 and 768 wide.
+
+## How it was measured
+
+- **Screenshots:** `node tools/audit.js <base> docs/audit/before` steps down every page at 90% of the viewport and records console errors, failed requests, overflow and small tap targets. The full set (about 600 JPEGs) stays local in `docs/audit/before/` (gitignored). The shots linked below are in `docs/audit/key/`.
+- **Lighthouse:** `bash tools/lh.sh <base> docs/lighthouse/before` runs 3 mobile runs and 1 desktop run per page. Every run is **headful**: headless Chrome cannot finish the home page (its WebGL T hangs the renderer, `PAGE_HUNG`). The "before" runs read the untouched clone on a local gzip server (`node tools/serve.js`), so "after" can run on the same server. `docs/lighthouse/summ.js` prints the median.
+- The scroll capture jumps straight to each position, so scrubbed animations (year and counter roll-ups, word reveals) sometimes show mid-motion. I re-checked every item below by scrolling and clicking in the built-in browser. Capture artefacts are left out of this list (for example the "empty red band" under the Montro films, which is the normal 135 px section padding).
+
+## Baseline (mobile, median of 3, local)
+
+| Page | Mobile score | LCP | TBT | CLS | Mobile weight | Desktop score | Desktop weight |
+|---|---|---|---|---|---|---|---|
+| Home | **47** | 7.2 s | 1050 ms | 0.000 | 1.8 MB | 67 | 2.2 MB |
+| Montro Residence | **72** | 8.0 s | 113 ms | 0.002 | 2.0 MB | 79 | 2.5 MB |
+| Elite West | **81** | 4.0 s | 144 ms | 0.000 | 1.8 MB | 77 | 1.8 MB |
+| Pavia | **83** | 1.8 s | 527 ms | 0.000 | 4.6 MB | 71 | 7.8 MB |
+| About | **77** | 3.7 s | 394 ms | 0.000 | 0.3 MB | 79 | 0.5 MB |
+| Projects | **96** | 2.0 s | 119 ms | 0.000 | 0.9 MB | 99 | 1.3 MB |
+| Media | **90** | 3.4 s | 53 ms | 0.000 | 1.4 MB | 99 | 1.7 MB |
+| Contact | **92** | 2.3 s | 81 ms | 0.006 | 1.0 MB | 96 | 1.0 MB |
+| Press article | **98** | 1.6 s | 9 ms | 0.000 | 0.4 MB | 98 | 0.7 MB |
+| Montro 360° tour | **79** | 5.3 s | 0 ms | 0.012 | 0.7 MB | 97 | 0.7 MB |
+
+Target: 90+ on mobile for every page. Under 90 now: Home, Montro, Tour, About, Elite West, Pavia. Full medians: [lighthouse/before.md](lighthouse/before.md).
+
+SEO is 63 to 66 on every page only because of the deliberate `noindex`, which stays while the site is a client preview.
+
+## Site-wide issues (every page)
+
+| # | Issue | Effect | Fix |
+|---|---|---|---|
+| G1 | **Forms send nothing.** Every "Request a call" form and the footer newsletter call `preventDefault`, then show a "A T advisor will call you" message. No data leaves the page. | Every lead is lost. | Wire them to a real endpoint (see decision D3). |
+| G2 | Render-blocking chain: Fontshare CSS (Satoshi, 5 weights) in `<head>`, plus `@import` of Google Fonts / Fontshare inside `montro.css`, `elite.css`, `pavia.css`, `projects.css` (CSS → CSS → font, three round trips). | FCP 2.2 to 2.6 s on every page. Lighthouse estimates 1.1 to 1.5 s savings. | Self-host the fonts as WOFF2, subset to Latin, preload the 2 weights above the fold, drop the `@import`s. |
+| G3 | GSAP, ScrollTrigger and Lenis load from two CDNs (cdnjs, unpkg) as blocking scripts in `<head>`; three.js comes from a third (jsDelivr). | Four extra origins and connection setups before first paint. | Self-host the same versions, load with `defer`. |
+| G4 | Image "warm-up" in `site.js` switches every `loading="lazy"` image to eager when it comes within 150% of the viewport, **horizontally too**. In sideways galleries that means the whole strip at once. | Pavia downloads 4.7 MB on load and Chrome fails a request with `ERR_INSUFFICIENT_RESOURCES`. | Limit the warm-up margin to the vertical axis and to a few images at a time. |
+| G5 | Photos are exported 2200 px wide (cap is 1920). Some `img` have no `width`/`height` (Pavia logo, Elite plan sheets, tour aerial). | Extra bytes; Lighthouse flags `unsized-images`. | Re-export to slot × 1.2, max 1920, WebP q80; add dimensions. |
+| G6 | Footer social links are 15 px tall, form radio inputs 13 px. | Hard to tap on phones (target 24 px minimum, 44 px ideal). | Pad the hit areas; no visual change. |
+| G7 | The floating header (logo, menu pill, hotline, Enquire) has no backing and sits over text and forms on every page. | Logo letters collide with body text; on Home the Hotline pill covers the form card. | Design call, see decision D5. |
+| G8 | Canonical, Open Graph, JSON-LD and `sitemap.xml` URLs are hardcoded to `dahy1.github.io`. | Wrong URLs on the new host. | Point them at `mohamedezz524.github.io/t-developments-website/`. |
+| G9 | `_headers` and `.htaccess` do nothing on GitHub Pages; Pages serves everything with a 10 minute cache. | Lighthouse "cache" audit stays red. | Can't fix on Pages. Keep the files for a future host. |
+| G10 | Contrast: quiet labels on the project palettes miss 4.5:1 (Montro `#a27f74` on `#f0e2cd` 2.8:1, Elite `#9a7d70` on `#faebd6` 3.2:1, Pavia `#a1592b` on `#d5cdb8` 3.3:1, footer note `#6f747a` on `#0f1013` 4.0:1). | Small labels hard to read. | Darken each label tone a step; see decision D6. |
+| G11 | ARIA: `aria-label` on plain `div` (Pavia, Elite reels); `dl` with `div > em` children (Montro numbers); several buttons whose `aria-label` doesn't contain the visible text. | Screen reader noise; a11y 91 to 96. | Markup fixes only. |
+| G12 | Films play from Google Drive (`/preview` iframe; on phones it opens Drive in a new tab). The Montro hero film is a 92 MB MP4 on tajdevelopment.net. | Slow start, Drive chrome and quota limits, phones leave the site. | Decision D4. |
+
+## Page by page
+
+### Home (`index.html`)
+- **H1 Performance:** mobile score 47, LCP 7.2 s, TBT 1,050 ms. Causes: the preloader keeps the hero hidden for about 4 s (LCP waits for it), three.js (about 170 KB gzipped) is parsed before the preloader can start, and the chrome T renders every frame with a physical clearcoat material at up to 2× pixel ratio, even when nothing moves. Headless Chrome loses the WebGL context entirely.
+- **H2 The seven Ts are clipped at 390 and 768:** the active word loses its last letter ("TRANSFORMATIO|N", "TIMELES|S"). The list is sized to `8.4vw`, which is too wide for the longest word beside its number.
+  ![](audit/key/home-m-values-clipped.jpg) ![](audit/key/home-t-values-clipped.jpg)
+- **H3 Header over the contact card** at the end of the page (G7).
+  ![](audit/key/home-d-header-over-content.jpg)
+
+### Montro Residence
+- **M1 Consent text squeezed** into a one-word column beside the button on mobile.
+  ![](audit/key/montro-m-consent.jpg)
+- **M2** The full 360° tour is embedded as an iframe in the second section, so the page also boots the tour app and loads its 553 KB `aerial_full.webp`. It also loads 553 KB `aerial_full.webp` and three brand textures (154 to 224 KB) at full size on a phone. LCP 5.0 s. Fix: load the iframe only on tap (poster + "Start the tour"), or when it is one screen away.
+
+### Pavia
+- **P1** 4.7 MB on first load and the failed request (G4). TBT 570 ms.
+- **P2 WhatsApp button covers the "Request a call" arrow** on mobile.
+  ![](audit/key/pavia-m-form-fab.jpg)
+
+### Elite West
+- **E1** Plan sheet images without dimensions; reels `aria-label` on a `div`.
+- **E2** Plan bar markers (`.ew-mk`) are 12 × 64 px tap targets.
+
+### About, Projects, Media, Contact, Press (3), 404
+- Menu, page curtain and Back button work (checked on mobile in the built-in browser). No layout bugs found at the three widths beyond the site-wide items. About LCP 3.7 s (render-blocking chain).
+
+### Montro tour (`montro-tour/`)
+Measured in the built-in browser at 375 × 812:
+- **T1** The master plan loads 647 KB (fine).
+- **T2 Entering one 360° view downloads 6.5 MB.** About 2.4 MB is the view itself (six 1536 px faces, 300 to 620 KB each). The rest comes from prefetching every linked view 1.5 s later. On a real phone (DPR 2 to 3) it also swaps in the 3072 px `_hi` faces (about 1 MB each), so one view costs about 12 MB on mobile data.
+- **T3** The tour, the building views, the floor plans and the callback form all work. There were no console errors.
+- Fix: re-encode the faces at q80 (1536 px faces should land around 150 to 250 KB), prefetch only the next view and skip it on `saveData` / slow connections, and use `_hi` only on desktop or when the visitor zooms in (D7).
+
+## Decisions for Sayed
+
+| # | Question | My recommendation |
+|---|---|---|
+| D1 | New repo public or private? Pages on a private repo needs a paid plan. | Public, with `noindex` kept. |
+| D2 | Is the 3D chrome T and the 4 s preloader untouchable? Home can't reach 90 on mobile with them as they are. | Keep both, but: build three.js locally with only the parts used, start the drawing before three.js finishes loading, stop rendering when the T is still, cap pixel ratio at 1.5 on phones, and skip the long intro on a repeat visit in the same session. If that still lands under 90, show you the numbers before cutting anything visible. |
+| D3 | Where should leads go? Options: Formspree or Web3Forms (free tier, email per lead), a Google Apps Script into a Sheet, or a WhatsApp hand-off. | Web3Forms or Formspree to the sales inbox. Needs an access key from the client's email. |
+| D4 | Films: keep Google Drive, or move to YouTube (unlisted) / Bunny Stream with a click-to-load poster? | YouTube unlisted with click-to-load. Re-encode the 92 MB hero film to about 15 MB if it stays self-hosted. |
+| D5 | Floating header over content: keep as designed, or hide it on scroll down and bring it back on scroll up? | Hide on scroll down, show on scroll up. Same look, no overlap. |
+| D6 | Darken the quiet label colours a step to pass contrast? | Yes, a small shift. I'll show before/after crops. |
+| D7 | 360° tour faces: 3072 px "hi" faces load on any phone (the threshold is screen × DPR ≥ 1400). Cap phones at the 1536 faces and keep 3072 for desktop zoom only? | Yes. |
+| D8 | Deploy: Pages from the repo root would also publish `docs/` and `tools/`. | Serve Pages from a GitHub Actions workflow that uploads only the site files. |
+
+## Plan after approval
+
+1. Bugs: G1 (after D3), H2, M1, P2, G6, G8, G11.
+2. Performance: G2, G3, G4, G5, H1 (within D2), M2, tour (D7).
+3. Before and after screenshots per section at 1440 / 390 / 768, Lighthouse median table.
+4. Publish to `MohamedEzz524/t-developments-website` after your review.

@@ -1,0 +1,6 @@
+# raw audit captures (key shots live in docs/audit/key)
+docs/audit/before/
+docs/audit/after/
+docs/audit/*-log.txt
+node_modules/
+docs/lighthouse/**/*.json
