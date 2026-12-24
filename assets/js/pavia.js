@@ -160,11 +160,14 @@
     }
   }
   // pointing at a line of the key keeps its places and roads, and lets the others fall back
+  // (the fade is on only while the key is in use, so the scroll-drawn reveal above never chases a CSS transition)
+  let keyT;
+  const keying = on => { clearTimeout(keyT); if (on) mapSec.classList.add('keying'); else keyT = setTimeout(() => mapSec.classList.remove('keying'), 600); };
   $$('.pv-map-key li[data-sites]').forEach(li => {
     const ids = li.dataset.sites.split(' ');
     const hits = [...lms.filter(g => ids.includes(g.dataset.site)), ...parcels.filter(g => ids.includes(g.dataset.site)), ...$$('.pv-rd').filter(g => ids.includes(g.dataset.road))];
-    li.addEventListener('mouseenter', () => { mapSec.classList.add('pick'); hits.forEach(g => g.classList.add('hl')); li.classList.add('on'); });
-    li.addEventListener('mouseleave', () => { mapSec.classList.remove('pick'); hits.forEach(g => g.classList.remove('hl')); li.classList.remove('on'); });
+    li.addEventListener('mouseenter', () => { keying(true); mapSec.classList.add('pick'); hits.forEach(g => g.classList.add('hl')); li.classList.add('on'); });
+    li.addEventListener('mouseleave', () => { keying(false); mapSec.classList.remove('pick'); hits.forEach(g => g.classList.remove('hl')); li.classList.remove('on'); });
   });
   /* =========================================================
      03 · THE LIFT: rising, the next floor's view comes down from above and pushes the last one out below, as the view

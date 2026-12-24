@@ -316,7 +316,8 @@
     pick(els[0], true);
     if (!reduce) {
       gsap.fromTo($$('i', ruler), { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: .8, stagger: .025, ease: 'expo.out', scrollTrigger: { trigger: measureEl, start: 'top 85%' } });
-      gsap.fromTo([...els].sort((p, q) => p._h.a - q._h.a), { y: -36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .045, ease: 'back.out(2)', delay: .3, scrollTrigger: { trigger: measureEl, start: 'top 85%' }, clearProps: 'opacity,visibility,transform' });
+      els.forEach(x => { x.style.transition = 'none'; });   // the filter fade waits until the markers have dropped in
+      gsap.fromTo([...els].sort((p, q) => p._h.a - q._h.a), { y: -36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .045, ease: 'back.out(2)', delay: .3, scrollTrigger: { trigger: measureEl, start: 'top 85%' }, clearProps: 'opacity,visibility,transform', onComplete: () => els.forEach(x => { x.style.transition = ''; }) });
       gsap.fromTo('.ew-sheet > *', { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.3, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.ew-sheet', start: 'top 85%' } });
     }
   }

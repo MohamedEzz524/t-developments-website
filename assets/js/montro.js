@@ -14,6 +14,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phone = () => innerWidth <= 760 || matchMedia('(pointer: coarse)').matches && innerWidth <= 1024;
   const hdr = () => parseFloat(getComputedStyle(root).getPropertyValue('--hdr')) || 88;
+  // the scroll scrubs the veil and the text card, so their CSS fades are held off and used only as the tour opens or closes
+  let fadeT;
+  const tourFade = on => { clearTimeout(fadeT); const els = $$('.mr-veil, .mr-tcard');
+    if (on) { els.forEach(e => { e.style.transition = ''; }); fadeT = setTimeout(() => tourFade(false), 900); } else els.forEach(e => { e.style.transition = 'none'; }); };
+  tourFade(false);
 
   /* ---------- the header takes the brochure's crimson over its cream pages ---------- */
   const inks = $$('[data-ink]');
@@ -74,7 +79,7 @@
     if (hash) { const w = tourWin(); if (w && w.location) w.location.hash = hash; else frame.dataset.src = 'montro-tour/index.html' + hash; }
     const y = st ? st.end : open.getBoundingClientRect().top + scrollY;
     const arrive = () => {
-      live = true; tour.classList.add('is-live'); root.classList.add('mr-live');
+      live = true; tourFade(true); tour.classList.add('is-live'); root.classList.add('mr-live');
       if (lenis()) lenis().stop();
       frame.setAttribute('tabindex', '0'); frame.focus({ preventScroll: true }); say('live');
     };
@@ -84,7 +89,7 @@
   }
   function leave() {
     if (!live) return;
-    live = false; tour.classList.remove('is-live'); root.classList.remove('mr-live');
+    live = false; tourFade(true); tour.classList.remove('is-live'); root.classList.remove('mr-live');
     if (lenis()) lenis().start();
     frame.setAttribute('tabindex', '-1'); say('idle');
     $('[data-tour-start]').focus({ preventScroll: true });

@@ -111,13 +111,13 @@ html.pv-motion .pv-open{position:absolute;inset:0;z-index:3;height:auto;min-heig
 .pv-plot-h{fill:none;stroke:rgba(255,236,200,.5);stroke-width:1;vector-effect:non-scaling-stroke}
 .pv-plot{fill:none;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-dasharray:1 1}
 .pv-plot-t{font-family:var(--pv-serif);font-size:34px;font-weight:300;letter-spacing:.3em;text-transform:uppercase;text-anchor:middle;fill:#FFF1DA}
-.pv-lm,.pv-rd,.pv-m-parcels path{transition:opacity .5s}
+.pv-map.keying .pv-lm,.pv-map.keying .pv-rd,.pv-map.keying .pv-m-parcels path{transition:opacity .5s}
 .pv-lm-d{fill:var(--cr)}
 .pv-lm-o{fill:none;stroke:rgba(251,235,210,.45);stroke-width:1;vector-effect:non-scaling-stroke}
 .pv-lm-t{font-family:var(--f);font-size:16px;font-weight:500;letter-spacing:.02em;fill:var(--cr)}
 .pv-lm.r3 .pv-lm-t{font-size:15px;fill:rgba(251,235,210,.8)}
 /* pointing at the key: its places stay, the rest fall back */
-.pv-map.pick .pv-lm:not(.hl),.pv-map.pick .pv-rd:not(.hl),.pv-map.pick .pv-m-parcels path:not(.hl){opacity:.2}
+.pv-map.pick .pv-lm:not(.hl),.pv-map.pick .pv-rd:not(.hl),.pv-map.pick .pv-m-parcels path:not(.hl){opacity:.2!important}
 .pv-m-parcels path.hl{fill:rgba(251,235,210,.16);stroke:var(--cr)}
 .pv-map-key li.on b{color:var(--cr)}
 /* the pin: a gold drop in thin layers that turns slowly over the plot, rings spreading from its point */

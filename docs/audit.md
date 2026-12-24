@@ -63,6 +63,17 @@ Measured lag, current CSS vs the same page with the transition switched off in t
 
 Clip: [f2-montro-hero-before.mp4](motion/clips/f2-montro-hero-before.mp4) records the Montro hero down and back up at 1280 px, about 12 fps from the built-in browser. The text card fades in after the scroll stops. The after clip gets recorded the same way once the fix is in the code.
 
+**Fixed 2026-12-25** (approved), each checked in the built-in browser against the untouched copy:
+
+| # | Change | Result |
+|---|---|---|
+| F1 | Hover nudge moved from `transform` to the CSS `translate` property ([index.html:413-414](../index.html)); GSAP keeps `transform` | Gap 8.8 px to 0 px; hover look unchanged |
+| F2 | CSS fades on the veil and card held off while the scroll scrubs them, switched on only as the tour opens or closes ([montro.js](../assets/js/montro.js)) | At 1440×900: card 12% to 98% visible when the scroll stops, fade-in lag 61 to 0 frames, fade-out lag 57 to 13. Tour open and close still fade |
+| F3 | Marker fade held off until the markers have dropped in ([elite.js](../assets/js/elite.js)) | No fight; the filter fade still runs (1 to 0.16 in 0.4 s) |
+| F4 + P3 | The map-key fade only runs while the key is in use (`.keying`), and the dim rule now wins over GSAP's inline opacity ([pavia.css](../assets/css/pavia.css), [pavia.js](../assets/js/pavia.js)) | No fight. **P3 (found while fixing):** pointing at a key line never dimmed the other landmarks (0 of 6) because GSAP's inline `opacity:1` beat the class rule. Now 6 of 6 dim and come back |
+
+`tools/motion-pane.js` holds the pane checks (`__info`, `__mt`, `__play`); fetch and eval it on any page.
+
 Checks that passed:
 - Lenis is stopped and the page is locked while the menu is open. Escape and the close button both restore scroll. Opening runs with no long frames, and closed-menu links can't be reached with Tab.
 - The page curtain starts in CSS covering the screen (`translateY(0)` in [site.css:67](../assets/css/site.css)), so no content flashes before it lifts. A slow image can't hold it shut past 1.5 s.
@@ -190,6 +201,10 @@ At launch: remove `noindex` and `Disallow: /`, point `robots.txt` at the new sit
 | D6 | Darken the quiet label colours a step to pass contrast? | Yes, a small shift. I'll show before/after crops. |
 | D7 | 360° tour faces: 3072 px "hi" faces load on any phone (the threshold is screen × DPR ≥ 1400). Cap phones at the 1536 faces and keep 3072 for desktop zoom only? | Yes. |
 | D8 | Deploy: Pages from the repo root would also publish `docs/` and `tools/`. | Serve Pages from a GitHub Actions workflow that uploads only the site files. |
+
+**Approved by Sayed on 2026-12-25:** D1–D8 as recommended, plus fixes F1–F4. C1: switch to `info@tajdevelopment.net`. C2: add the 6th of October office. C3: keep `+20 114 800 6052`. C4: leave the About page as is.
+
+Still needed from the client: an email-service access key for D3 (lead forms) and unlisted YouTube copies of the films for D4.
 
 ## Plan after approval
 
