@@ -28,25 +28,38 @@ Target: 90+ on mobile for every page. Under 90 now: Home, Montro, Tour, About, E
 
 SEO is 63 to 66 on every page only because of the deliberate `noindex`, which stays while the site is a client preview.
 
-## Motion and flicker (top priority, in progress)
+## Motion and flicker (top priority)
 
-Tested in the built-in browser: a rAF loop scrolls the page at a set speed, logs every frame time, and samples the opacity of every GSAP target in view to catch flashes (opacity drops below 0.3 and comes back within 400 ms).
+Tested in the built-in browser with the pane on screen (100 Hz display). A rAF loop scrolls each page down at 25 px/frame (normal) and 80 px/frame (fast), then back up at 80 px/frame. It logs every frame time and samples the opacity of every GSAP target in view to catch flashes (opacity drops below 0.3 and returns within 400 ms). Home also got a slow pass (14 px/frame): 100 fps, worst frame 10 ms. The pane runs on this PC's CPU without throttling, so real phones will show more long frames than this table.
 
-**Home, desktop (pane visible, 100 Hz screen):** 62 tweens, 32 ScrollTriggers, 6 pins.
+| Page | Pins / triggers | Mobile fps (worst frame) | Desktop fps (worst frame) | Flashes | Long frames (> 50 ms) |
+|---|---|---|---|---|---|
+| Home | 6 / 32 | 94–100 (90 ms) | 98–100 (50 ms) | 0 | 2 mobile, fast pass |
+| Montro | 1–2 / 21 | 91–98 (100 ms) | 99–100 (40 ms) | 0 | 3 mobile |
+| Elite West | 0 / 28 | 98–100 (40 ms) | 99–100 (20 ms) | 0 | 0 |
+| Pavia | 3 / 19 | 89–99 (110 ms) | 90–97 (70 ms) | 0 | 7 mobile, 1 desktop |
+| About | 3–4 / 18–21 | 98–100 (60 ms) | 86–98 (90 ms) | 0 | 1 mobile, 3 desktop |
+| Projects | 1 / 21 | 99–100 (20 ms) | not run | 0 | 0 |
+| Media | 0 / 16 | 100 (10 ms) | not run | 0 | 0 |
+| Contact | 0 / 16 | 98–100 (30 ms) | not run | 0 | 0 |
+| Press | 0 / 16 | 100 (10 ms) | not run | 0 | 0 |
 
-| Pass | Speed | FPS | p95 frame | Worst | Frames > 50 ms | Flashes |
-|---|---|---|---|---|---|---|
-| Slow | 14 px/frame | 100 | 10 ms | 10 ms | 0 | 0 |
-| Normal | 25 px/frame | 98 | 10 ms | 50 ms | 0 | 0 |
-| Fast | 80 px/frame | 100 | 10 ms | 10 ms | 0 | 0 |
-| Back up | 80 px/frame | 100 | 10 ms | 10 ms | 0 | 0 |
+No element flashed on any page, and pins never jumped on the way down or back up. The flicker comes from CSS transitions that fight GSAP. On every frame GSAP writes a new value, the browser restarts a 0.4–0.8 s CSS transition toward it, and the element trails the scroll and wobbles when you reverse:
 
-Findings so far:
-- **F1 (real bug): CSS transition fights GSAP on the recognition rows.** `.rec-row .dest` has `transition: transform .7s` for its hover nudge ([index.html:413](../index.html)). GSAP reveals the same element with `y` ([index.html:1953](../index.html)). Every GSAP frame restarts a 0.7 s CSS transition, so the reveal lags and smears behind the scroll. Fix: move the hover nudge to an inner span, or set the transition only after the reveal finishes.
-- Pins, Lenis and ScrollTrigger refresh hold up on desktop: no jumps or frame spikes on the round trip.
-- The earlier Playwright pass on Press found a 340 ms stall during the load intro on desktop (6 frames over 50 ms). Not yet checked in the built-in browser.
+| # | Where | Conflict | What you see | Fix |
+|---|---|---|---|---|
+| F1 | Home, recognition rows | `.rec-row .dest` has `transition: transform .7s` for its hover nudge ([index.html:413](../index.html)); GSAP reveals it with `y` ([index.html:1953](../index.html)) | The destination names slide in late and smeared | Move the hover nudge to an inner span |
+| F2 | Montro, pinned hero (scrubbed) | `.mr-veil` `opacity .7s` and `.mr-tcard` `opacity .6s, transform .8s` ([montro.css:64-65](../assets/css/montro.css)); GSAP scrubs both ([montro.js:52-57](../assets/js/montro.js)) | The text card trails the scroll by most of a second and lurches when you scroll back | Drop both transitions (the scrub already eases them) |
+| F3 | Elite West, plan markers | `.ew-mk` `transition: opacity .4s` ([elite.css:198](../assets/css/elite.css)) vs GSAP `autoAlpha` | Markers fade in late and soft | Transition only `box-shadow`, leave opacity to GSAP |
+| F4 | Pavia, map landmarks | `.pv-lm` and the route path have `opacity .5s` vs GSAP `opacity` | Landmarks pop in late | Same fix: let GSAP own opacity |
 
-Still to run: mobile timings (the pane went to the background mid-run, so the browser throttled it and the 30 fps it logged doesn't count), the other pages, hover, menu and tap tests, the load intro and page curtain, reduced motion, plus before/after clips.
+Checks that passed:
+- Lenis is stopped and the page is locked while the menu is open. Escape and the close button both restore scroll. Opening runs with no long frames, and closed-menu links can't be reached with Tab.
+- The page curtain starts in CSS covering the screen (`translateY(0)` in [site.css:67](../assets/css/site.css)), so no content flashes before it lifts. A slow image can't hold it shut past 1.5 s.
+- Home's preloader is fixed in CSS before any script runs, so the page doesn't flash before the intro.
+- Every page script reads `prefers-reduced-motion`, and Pavia uses `gsap.matchMedia` for it. The built-in browser can't emulate reduced motion, so this was checked in the code, not live.
+
+Not covered yet: the load intro frame stall (the earlier Playwright pass on Press logged 340 ms on desktop), a live hover pass on desktop cards, the gallery swipe, and before/after clips. Clips will be frame sequences from the pane, joined with ffmpeg.
 
 ## Site-wide issues (every page)
 
