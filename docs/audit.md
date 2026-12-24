@@ -53,13 +53,23 @@ No element flashed on any page, and pins never jumped on the way down or back up
 | F3 | Elite West, plan markers | `.ew-mk` `transition: opacity .4s` ([elite.css:198](../assets/css/elite.css)) vs GSAP `autoAlpha` | Markers fade in late and soft | Transition only `box-shadow`, leave opacity to GSAP |
 | F4 | Pavia, map landmarks | `.pv-lm` and the route path have `opacity .5s` vs GSAP `opacity` | Landmarks pop in late | Same fix: let GSAP own opacity |
 
+Measured lag, current CSS vs the same page with the transition switched off in the browser (no site code changed):
+
+| # | Measure | Now | Transition off |
+|---|---|---|---|
+| F1 | Biggest gap between where GSAP puts a destination name and where it shows, during a 1.5 s scroll past the rows | 8.8 px | 0 px |
+| F2 | Montro text card opacity at the moment the scroll reaches the end of the hero | 24% | 100% |
+| F2 | Frames until the card fades out after scrolling back | 19 | 6 (GSAP's own `scrub: .3` smoothing) |
+
+Clip: [f2-montro-hero-before.mp4](motion/clips/f2-montro-hero-before.mp4) records the Montro hero down and back up at 1280 px, about 12 fps from the built-in browser. The text card fades in after the scroll stops. The after clip gets recorded the same way once the fix is in the code.
+
 Checks that passed:
 - Lenis is stopped and the page is locked while the menu is open. Escape and the close button both restore scroll. Opening runs with no long frames, and closed-menu links can't be reached with Tab.
 - The page curtain starts in CSS covering the screen (`translateY(0)` in [site.css:67](../assets/css/site.css)), so no content flashes before it lifts. A slow image can't hold it shut past 1.5 s.
 - Home's preloader is fixed in CSS before any script runs, so the page doesn't flash before the intro.
 - Every page script reads `prefers-reduced-motion`, and Pavia uses `gsap.matchMedia` for it. The built-in browser can't emulate reduced motion, so this was checked in the code, not live.
 
-Not covered yet: the load intro frame stall (the earlier Playwright pass on Press logged 340 ms on desktop), a live hover pass on desktop cards, the gallery swipe, and before/after clips. Clips will be frame sequences from the pane, joined with ffmpeg.
+Not covered yet: the load intro frame stall (the earlier Playwright pass on Press logged 340 ms on desktop), a live hover pass on desktop cards, and the gallery swipe.
 
 ## Site-wide issues (every page)
 
