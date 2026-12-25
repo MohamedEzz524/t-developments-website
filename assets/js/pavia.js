@@ -40,9 +40,9 @@
   const order = n => { const o = [], seen = new Set(); [8, 4, 2, 1].forEach(s => { for (let i = 0; i < n; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); } }); if (!seen.has(n - 1)) o.push(n - 1); return o; };
   const useSet = () => {
     const s = portrait() ? SEQ.m : SEQ.d; if (s === set) return; set = s; frames = new Array(s.n); shown = -1;
-    let k = 0; const q = order(s.n);
-    const next = () => {   // four at a time, in order, so the coarse pass is there early
-      if (k >= q.length || set !== s) return;
+    let k = 0; const q = order(s.n), coarse = q.filter(i => i % 4 === 0).length;
+    const next = () => {   // four at a time, in order, so the coarse pass is there early; the fine frames wait for the first scroll (P1)
+      if (k >= q.length || set !== s || (k >= coarse && !fineGo)) return;
       const i = q[k++], im = new Image(); im.decoding = 'async';
       if ('fetchPriority' in im) im.fetchPriority = i ? 'low' : 'high';
       im.onload = () => { if (set !== s) return; frames[i] = im; if (Math.abs(i - want) < Math.abs(shown - want) || shown < 0) draw(want); next(); };
@@ -50,7 +50,11 @@
       im.src = s.dir + pad3(i) + '.webp';
     };
     for (let j = 0; j < 4; j++) next();
+    kick = () => { for (let j = 0; j < 4; j++) next(); };
   };
+  let fineGo = false, kick = () => {};
+  const goFine = () => { if (fineGo) return; fineGo = true; ['wheel', 'touchstart', 'keydown', 'scroll'].forEach(t => removeEventListener(t, goFine)); kick(); };
+  ['wheel', 'touchstart', 'keydown', 'scroll'].forEach(t => addEventListener(t, goFine, { passive: true }));
   const sizeCanvas = () => {
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(stage.clientWidth * d), h = Math.round(stage.clientHeight * d);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; shown = -1; }

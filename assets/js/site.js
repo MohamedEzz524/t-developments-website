@@ -17,15 +17,30 @@
   // would fire a whole hold early (the jumps). So, once every script has run, they are put in page order and measured again.
   const settle = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settle); else setTimeout(settle, 0);
-  // pictures are fetched and decoded a screen and a half before they arrive, so none is decoded in the middle of a scroll (the hitches)
+  // pictures are fetched and decoded a screen ahead, so none is decoded in the middle of a scroll (the hitches).
+  // Only ahead in the scroll direction (not sideways: a gallery strip would load whole), and three at a time (G4)
   if ('IntersectionObserver' in window) {
+    const queue = [], live = new Set();
+    const pump = () => {
+      while (live.size < 3 && queue.length) {
+        const i = queue.shift(); if (i.complete && i.naturalWidth) continue;
+        live.add(i); i.loading = 'eager';
+        const done = () => { live.delete(i); pump(); };
+        (i.decode ? i.decode() : Promise.resolve()).then(done, done);
+      }
+    };
     const warm = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
-      const i = e.target; warm.unobserve(i); i.loading = 'eager';
-      if (i.decode) i.decode().catch(() => {});
-    }), { rootMargin: '150% 150%' });
+      warm.unobserve(e.target); queue.push(e.target); pump();
+    }), { rootMargin: '100% 0px' });
     const watch = () => $$('img[loading="lazy"]').forEach(i => warm.observe(i));
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+    // sideways strips (the reels) hold their prints as data-src: all of a strip loads once the strip is a screen away
+    const strips = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; strips.unobserve(e.target);
+      $$('img[data-src]', e.target).forEach(i => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.loading = 'eager'; i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    }), { rootMargin: '100% 0px' });
+    const watchStrips = () => $$('[data-lb]').filter(el => $('img[data-src]', el)).forEach(el => strips.observe(el));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { watch(); watchStrips(); }); else { watch(); watchStrips(); }
   }
 
   /* ---------- smooth scroll ---------- */
