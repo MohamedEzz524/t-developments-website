@@ -728,7 +728,11 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
   .m-bot{grid-template-columns:1fr;row-gap:var(--s-5)}
   .pj-head{grid-template-columns:1fr;row-gap:var(--s-5);padding-top:calc(var(--sec) * .8);padding-bottom:var(--s-6)}
   .pj-head h2,.pj-head p{grid-column:1}
+  .projects{--grow:7}   /* a phone: the open card takes more of the screen, the closed rows stay 44px+ */
   .pj-row{flex-direction:column;gap:var(--s-2)}
+  .pj-top{flex-wrap:wrap;row-gap:var(--s-2)}
+  .pj-top .lbl{white-space:nowrap}   /* a long place name drops under the badge on one line, never three */
+  .pj-you.pj-tight .pj-draw{opacity:0}
   .pj-p img{left:0;top:50%;width:100%;height:var(--os,100%);transform:translateY(-50%) scale(1.06)}
   .pj-p.on img{transform:translateY(-50%) scale(1)}
   .pj-closed{flex-direction:row;justify-content:flex-start;align-items:center;gap:var(--s-3);padding:0 var(--s-4)}
@@ -743,6 +747,11 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
   .pj-facts{margin-top:var(--s-3)}
   .pj-facts div+div{padding-left:var(--s-3)}
   .pj-acts{flex-wrap:nowrap;gap:var(--s-2);margin-top:var(--s-3)}
+  @media (max-height:640px){   /* a short phone screen: the open card keeps its buttons; the one-line description waits for the project page */
+    .projects{--grow:6}
+    .pj-line{display:none}
+    .pj-facts,.pj-acts{margin-top:var(--s-2)}
+  }
   .pj-acts>*{flex:1 1 auto;justify-content:center;padding:0 var(--s-3);letter-spacing:.08em}
   .pj-acts .pill-l i{display:none}
   .near-head{grid-template-columns:1fr;row-gap:var(--s-5)}
@@ -1701,7 +1710,8 @@ window.TState = { x:0, y:0, scale:1, rotX:0, rotY:0, rotZ:0, light:0, flash:0, t
       const W = vert ? pr.width : os, H = vert ? os : pr.height, pad = parseFloat(getComputedStyle($('.pj-open', you)).paddingTop) || 0;
       const roomH = H - pad * 2 - $('.pj-top', you).offsetHeight - $('.pj-bot', you).offsetHeight - 48;
       const cap = vert ? Math.min(W * .58, 210) : Math.min(W * .44, 420);
-      if (W > 0 && roomH > 40) you.style.setProperty('--dw', Math.round(Math.min(cap, roomH * 236 / 140)) + 'px');
+      // too little room (a short phone): the drawing steps aside rather than sit on the words
+      if (W > 0) { const fits = roomH > 30; you.classList.toggle('pj-tight', !fits); if (fits) you.style.setProperty('--dw', Math.round(Math.min(cap, roomH * 236 / 140)) + 'px'); }
     };
     size(); fitDraw(); window.addEventListener('resize', () => { size(); fitDraw(); });
     const open = (i, p) => {
