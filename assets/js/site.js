@@ -448,5 +448,17 @@
   const liftOnce = () => { if (!lifted) { lifted = true; lift(); } };
   if (document.readyState === 'complete') liftOnce(); else { window.addEventListener('load', liftOnce); setTimeout(liftOnce, 1500); }
   window.addEventListener('load', () => { layoutFoot(); placeInd(); settle(); });
+  /* D5: the header steps aside on the way down and comes back on the way up; never with the menu open or near the top */
+  (() => {
+    const root = document.documentElement; let lastY = window.scrollY, acc = 0;
+    const show = () => { root.classList.remove('hdr-up'); acc = 0; };
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY, d = y - lastY; lastY = y;
+      if (root.classList.contains('menu-open') || y < 120) return show();
+      acc = Math.sign(d) === Math.sign(acc) ? acc + d : d;
+      if (acc > 24) root.classList.add('hdr-up'); else if (acc < -24) root.classList.remove('hdr-up');
+    }, { passive: true });
+    document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.hdr, .nav')) show(); });
+  })();
   if (document.fonts) document.fonts.ready.then(() => { layoutFoot(); placeInd(); settle(); });
 })();

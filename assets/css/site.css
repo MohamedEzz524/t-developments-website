@@ -74,6 +74,10 @@ html.is-loading body{overflow:hidden}html.is-loading .grain{display:none}   /* t
    ========================================================= */
 .hdr{position:fixed;left:0;right:0;top:0;z-index:100;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);mix-blend-mode:difference;color:#fff;pointer-events:none}
 .hdr>*{pointer-events:auto}
+.hdr,.nav{transition:transform .6s var(--ease)}   /* D5: the header steps aside on the way down, back on the way up */
+html.hdr-up .hdr{transform:translateY(-100%)}
+html.hdr-up .nav{transform:translate(-50%,calc(-50% - var(--hdr)))}
+@media (prefers-reduced-motion:reduce){.hdr,.nav{transition:none}}
 .logo{display:flex;align-items:center;gap:10px}
 .logo svg{width:46px;height:24px;fill:currentColor}
 .logo-txt{font-size:8.5px;font-weight:700;letter-spacing:.06em;line-height:1.05}

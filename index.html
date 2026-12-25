@@ -168,6 +168,10 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
    ========================================================= */
 .hdr{position:fixed;left:0;right:0;top:0;z-index:100;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);mix-blend-mode:difference;color:#fff;pointer-events:none}
 .hdr>*{pointer-events:auto}
+.hdr,.nav{transition:transform .6s var(--ease)}   /* D5: the header steps aside on the way down, back on the way up */
+html.hdr-up .hdr{transform:translateY(-100%)}
+html.hdr-up .nav{transform:translate(-50%,calc(-50% - var(--hdr)))}
+@media (prefers-reduced-motion:reduce){.hdr,.nav{transition:none}}
 .logo{display:flex;align-items:center;gap:10px}
 .logo svg{width:46px;height:24px;fill:currentColor}
 .logo.receive svg{animation:receive 1.2s var(--ease)}
@@ -1939,6 +1943,18 @@ window.TState = { x:0, y:0, scale:1, rotX:0, rotY:0, rotZ:0, light:0, flash:0, t
     });
   })();
 
+  /* D5: the header steps aside on the way down and comes back on the way up; never with the menu open or near the top */
+  (() => {
+    const root = document.documentElement; let lastY = window.scrollY, acc = 0;
+    const show = () => { root.classList.remove('hdr-up'); acc = 0; };
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY, d = y - lastY; lastY = y;
+      if (root.classList.contains('menu-open') || y < 120) return show();
+      acc = Math.sign(d) === Math.sign(acc) ? acc + d : d;
+      if (acc > 24) root.classList.add('hdr-up'); else if (acc < -24) root.classList.remove('hdr-up');
+    }, { passive: true });
+    document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.hdr, .nav')) show(); });
+  })();
   /* =========================================================
      REVEALS (created after every pin)
      ========================================================= */
