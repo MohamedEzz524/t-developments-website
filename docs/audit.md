@@ -219,6 +219,44 @@ Checked in the built-in browser at 390, 768 and 1440 px against the untouched co
 
 Changed CSS and JS files got a new `?v=` so Pages serves the new copies.
 
+## Performance work (2026-12-25)
+
+Design and motion unchanged: each change was checked against the untouched copy in the built-in browser (screens, scroll, console).
+
+| ID | Change | Measured |
+|---|---|---|
+| G3 | GSAP, ScrollTrigger, Lenis and three.js served from `assets/vendor/`; no CDN hosts left. | One host per page; no DNS or TLS waits. |
+| G2 | Fonts self-hosted as WOFF2 in `assets/fonts/` (Google ones cut to Latin), one `fonts.css`, the two body weights preloaded on every page plus each project's display face. | Zero external requests on Elite and Montro. |
+| G4 | Lazy images warm three at a time; reel prints wait as `data-src` until their strip is a screen away; Pavia's hero sends its 21 coarse frames at once and the other 63 on the first scroll. | Pavia, phone, first 6 s: 4346 KB / 101 images -> 1050 KB / 24. |
+| M2 | The Montro tour iframe loads on the first scroll, tap or key; the aerial poster stands in until then. | 721 KB (13 requests) fewer until the visitor moves. |
+| G5 | 53 photos wider than 1920 px resized to 1920 (WebP q80), srcset widths updated, `width`/`height` added to the last three unsized images. | 17.9 MB -> 13.2 MB on disk; no visible loss in a 1:1 crop. |
+| H1 | Home (D2): a three.js build with only the 27 classes it uses; pixel ratio 1.5 on touch screens; a frame identical to the last is not drawn while no dust shows; a second visit in the session draws the T four times faster. | three.js 167 -> 134 KB gzipped; 0 draws while the T stands as the Montro window (was ~200 a second); hero at 2.3 s on a repeat visit (3.5 s first). |
+| D7 | Tour: the 3072 px faces only on large non-touch screens, never on data-saver; after a view opens only the view straight ahead is prefetched. Re-encoding the faces at q80 saved 4-6%, so they stay. | First 360 view on a phone: 8350 KB -> 4884 KB. |
+| CLS | Press pages: the masthead name starts at its fitted size (container units), the grain waits for load. A regression from the G2 font swap, caught in the after run. | Press CLS 0.538 -> 0. |
+| P1 | Home projects on phones: open card takes 7 shares, place name on one line, sizes and building codes on one line, the T drawing hides when it would sit on the heading, description hidden under 640 px tall. `html{overflow-x:clip}` stops a 320 px phone widening to 373 px (also in the designer's copy). | No card overflows at 320, 360, 369, 390 px. |
+| P2 | Pinned stories (history, seven Ts): a fast flick plays only the step it lands on. | Fast flick: 4 overlapping transitions -> 1; slow scroll unchanged. |
+
+### Lighthouse before / after (local, gzip, headful)
+
+Mobile is the median of 3 runs, desktop 1 run. Full tables: [before.md](lighthouse/before.md), [after.md](lighthouse/after.md). Raw JSON stays local (gitignored); `node docs/lighthouse/summ.js <dir>` rebuilds a table.
+
+| Page | Mobile score | Mobile LCP s | Mobile TBT ms | Mobile KB | Desktop score |
+|---|---|---|---|---|---|
+| Home | 47 -> 52 | 7.2 -> 5.6 | 1050 -> 1392* | 1840 -> 1607 | 67 -> 84 |
+| Montro | 72 -> 55* | 8.0 -> 5.9 | 113 -> 79 | 2059 -> 1409 | 79 -> 97 |
+| Pavia | 83 -> 91 | 1.8 -> 1.4 | 527 -> 326 | 4697 -> 1209 | 71 -> 98 |
+| Elite West | 81 -> 89 | 4.0 -> 3.6 | 144 -> 85 | 1796 -> 740 | 77 -> 99 |
+| Projects | 96 -> 98 | 2.0 -> 1.4 | 119 -> 122 | 951 -> 957 | 99 -> 100 |
+| About | 77 -> 89 | 3.7 -> 3.0 | 394 -> 290 | 323 -> 325 | 79 -> 100 |
+| Media | 90 -> 95 | 3.4 -> 2.9 | 53 -> 24 | 1422 -> 1425 | 99 -> 100 |
+| Contact | 92 -> 97 | 2.3 -> 1.8 | 81 -> 56 | 984 -> 987 | 96 -> 98 |
+| Press | 98 -> 99 | 1.6 -> 2.1 | 9 -> 11 | 362 -> 234 | 98 -> 99 |
+| Tour | 79 -> 99 | 5.3 -> 1.4 | 0 -> 18 | 732 -> 729 | 97 -> 100 |
+
+CLS stays at 0 on every mobile page.
+
+\* TBT on Home and Montro swings from run to run (Montro: 52 to 77 over 5 runs). A trace shows the long task is Chrome tearing down Lighthouse's blank page on the GPU (`LayerTreeHost::~LayerTreeHost`, `CommandBufferHelper::Finish`, 350-500 ms), not site code. The untouched copy swings the same way (66, 50, 47). LCP, the figure the site controls, improved on both: Montro 8.0 -> 5.9 s, Home 7.2 -> 5.6 s.
+
 ## Decisions for Sayed
 
 | # | Question | My recommendation |
