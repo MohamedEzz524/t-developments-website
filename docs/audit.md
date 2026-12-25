@@ -61,7 +61,7 @@ Measured lag, current CSS vs the same page with the transition switched off in t
 | F2 | Montro text card opacity at the moment the scroll reaches the end of the hero | 24% | 100% |
 | F2 | Frames until the card fades out after scrolling back | 19 | 6 (GSAP's own `scrub: .3` smoothing) |
 
-Clip: [f2-montro-hero-before.mp4](motion/clips/f2-montro-hero-before.mp4) records the Montro hero down and back up at 1280 px, about 12 fps from the built-in browser. The text card fades in after the scroll stops. The after clip gets recorded the same way once the fix is in the code.
+Clip: [f2-montro-hero-before.mp4](motion/clips/f2-montro-hero-before.mp4) records the Montro hero down and back up at 1280 px, about 12 fps from the built-in browser. The text card fades in after the scroll stops. Side by side: [f2-montro-hero-before-after.mp4](motion/clips/f2-montro-hero-before-after.mp4) ([gif](motion/clips/f2-montro-hero-before-after.gif)), same script on both copies (rest 0.15 s, scroll 0 to 1000 px in 0.7 s, hold 1.6 s), 1280x800, about 30 fps. Untouched (left): the card is still hidden at t=0.95 s and shows by t=1.36 s. Fixed (right): the card is in at t=0.93 s, as the scroll lands. Fps on the fixed pages still needs a rerun with the app window open; a hidden pane throttles frames.
 
 **Fixed 2026-12-25** (approved), each checked in the built-in browser against the untouched copy:
 
