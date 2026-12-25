@@ -28,10 +28,10 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>/* every refresh starts at the top, with the preloader */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.addEventListener('beforeunload', () => window.scrollTo(0, 0));</script>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=1">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
 <link rel="preload" as="image" href="assets/img/hero-montro.webp" fetchpriority="high" media="(min-aspect-ratio: 9/10)" type="image/webp">
@@ -1210,7 +1210,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/lead.js?v=1"></script>
+<script src="assets/js/lead.js?v=51"></script>
 
 <script>
 /* Shared state for the 3D object (read every frame by the WebGL module).
