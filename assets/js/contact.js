@@ -108,6 +108,8 @@
         return;
       }
       err.textContent = '';
+      const btn = $('button[type=submit]', f); btn.disabled = true;
+      tLead.send(f, 'Contact request: ' + (val('project') || 'Not sure') + ' · ' + (val('meet') || 'A call')).then(() => {
       // the thank-you takes the form's place, with the project the request was about
       const pick = $('[name=project]:checked', f), meet = val('meet'), time = val('time');
       const im = $('.rq-ok-im', card), pic = pick && $('.rq-im', pick.closest('.rq-t'));
@@ -126,6 +128,7 @@
         ScrollTrigger.refresh();
         if (window.tLenis) window.tLenis.scrollTo(card, { offset: top, duration: 1.2 });
       } });
+      }).catch(e2 => { btn.disabled = false; tLead.fail(err, e2); });
     });
 
     // on arrival the card rises, then its three steps one after another

@@ -320,12 +320,15 @@
       nm.closest('.row').classList.toggle('err', b1); ph.closest('.row').classList.toggle('err', b2); if (em) em.closest('.row').classList.toggle('err', b3);
       if (b1 || b2 || b3) { (b1 ? nm : b2 ? ph : em).focus(); return; }
       const time = (form.querySelector('input[name=time]:checked') || {}).value;
+      const btn = $('.send', form), note = $('.send-note', form); btn.disabled = true;
+      tLead.send(form, 'Call request: ' + ((form.querySelector('input[name=project]:checked, input[name=project][type=hidden]') || {}).value || 'the website')).then(() => {
       $('.ok-n', card).textContent = name.split(' ')[0];
       $('.ok-p', card).textContent = time ? `A T advisor will call you in the ${time}.` : 'A T advisor will call you shortly.';
       gsap.to(form, { autoAlpha: 0, y: -20, duration: .5, ease: 'power2.in', onComplete: () => {
         card.classList.add('sent'); form.style.display = 'none';
         gsap.fromTo($$('.ok > *', card), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, stagger: .1, ease: 'expo.out' });
       } });
+      }).catch(err => { btn.disabled = false; tLead.fail(note, err); });
     });
   });
 
@@ -348,7 +351,8 @@
     f.addEventListener('submit', e => {
       e.preventDefault();
       if (!/^\S+@\S+\.\S+$/.test(inp.value.trim())) { f.classList.add('err'); inp.focus(); return; }
-      gsap.to(f, { autoAlpha: 0, y: -10, duration: .4, ease: 'power2.in', onComplete: () => gsap.fromTo('.news-ok', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out' }) });
+      tLead.send(f, 'Newsletter sign-up').then(() => gsap.to(f, { autoAlpha: 0, y: -10, duration: .4, ease: 'power2.in', onComplete: () => gsap.fromTo('.news-ok', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out' }) }))
+        .catch(err => { f.classList.add('err'); inp.value = ''; inp.placeholder = err.message === 'off' ? 'Sign-up opens soon. Call 16702' : 'Not sent. Please try again'; });
     });
   })();
   const measure = (text, font, ls) => { const m = document.createElement('span'); m.style.cssText = `position:absolute;left:-9999px;top:0;white-space:nowrap;font:${font};letter-spacing:${ls}`; m.textContent = text; document.body.appendChild(m); const w = m.getBoundingClientRect().width; m.remove(); return w; };
