@@ -1610,11 +1610,20 @@ window.TState = { x:0, y:0, scale:1, rotX:0, rotY:0, rotZ:0, light:0, flash:0, t
   // discrete steps: every state is whole (no half-words), however fast the scroll.
   // Every stepped section asks the same scroll for one step (STEP of a screen), so the page keeps one rhythm.
   const STEP = .65;
+  const GAP = 320, FAST = 2200;   // ms between steps, px/s: closer or faster than this, the in-between steps are skipped
   function steps(trigger, n, onStep) {
-    let cur = 0;
-    return ScrollTrigger.create({ trigger, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * STEP * (n - 1)), pin: true, anticipatePin: 1,
+    let cur = 0, want = 0, last = 0, timer = 0, vel = 0, seen = 0;
+    const st = ScrollTrigger.create({ trigger, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * STEP * (n - 1)), pin: true, anticipatePin: 1,
       snap: { snapTo: pushSnap([...Array(n)].map((_, k) => k / (n - 1))), inertia: false, duration: { min: .3, max: .8 }, delay: .1, ease: 'power2.inOut' },
-      onUpdate: self => { const i = Math.min(n - 1, Math.max(0, Math.round(self.progress * (n - 1)))); if (i !== cur) { const p = cur; cur = i; onStep(i, p); } } });
+      onUpdate: self => { const i = Math.min(n - 1, Math.max(0, Math.round(self.progress * (n - 1)))); vel = Math.abs(self.getVelocity()); seen = performance.now(); if (i !== want) { want = i; go(); } } });
+    // a fast flick passes several steps in a few frames: show only where it lands, never a pile of half-run steps (mobile flicker)
+    function go() {
+      if (want === cur || timer) return;
+      const wait = vel > FAST && performance.now() - seen < 100 ? 90 : GAP - (performance.now() - last);   // still flying: wait for it to slow
+      if (wait > 0) { timer = setTimeout(() => { timer = 0; go(); }, wait); return; }
+      const p = cur; cur = want; last = performance.now(); onStep(cur, p);
+    }
+    return st;
   }
   const goStep = (st, i, n) => { const y = st.start + (st.end - st.start) * (i / (n - 1)); lenis ? lenis.scrollTo(y, { duration: 1.2 }) : window.scrollTo({ top: y, behavior: 'smooth' }); };
   // one text block out, the next one in — and anything else in the group silenced at once
