@@ -425,7 +425,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; color: var(--ink); }
 .modal__scrim { position: absolute; inset: 0; background: rgba(12, 4, 6, .6); backdrop-filter: blur(4px); }
 .modal__panel { position: relative; width: 440px; max-width: 100%; background: var(--paper); border-radius: 20px; padding: 30px 28px 22px; animation: panelIn .4s var(--ease); max-height: 100%; overflow-y: auto; }
-.form h3 { font-size: 28px; margin-bottom: 16px; }
+.form h2, .form h3 { font-size: 28px; margin-bottom: 16px; }
 .form label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .form input { height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 400 15px var(--body); color: var(--ink); }
 .form input:focus { outline: none; border-color: var(--red); }

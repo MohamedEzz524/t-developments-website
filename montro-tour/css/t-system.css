@@ -176,7 +176,7 @@ h2, h3, h4 { font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
 .rfilters select, .form input { border-radius: 12px; background: var(--t-white); border-color: rgba(20, 21, 23, .16); font-family: var(--body); }
 .form input:focus { border-color: var(--t-ink-2); }
 .form__status { color: var(--t-ink-2); }
-.form h3 { font-size: 30px; }
+.form h2, .form h3 { font-size: 30px; }
 .ulabel { fill: var(--t-ink-2); font-weight: 700; }
 .mcard, .mhero, .p-map { border-radius: 16px; }
 .mcard span { font-weight: 700; letter-spacing: -.02em; background: linear-gradient(transparent, rgba(8, 9, 11, .82)); }
