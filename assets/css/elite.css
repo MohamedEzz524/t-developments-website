@@ -10,7 +10,7 @@
    Bodoni Moda for the names, as the brochure's didone sets them; Satoshi and the labels stay the house's own. Scoped to html.ew.
    ========================================================= */
 html.ew{--ew-red:#8A2118;--ew-red-2:#741B13;--ew-wine:#4A0F0A;--ew-night:#2A0805;
-  --ew-paper:#FAEBD6;--ew-paper-2:#F3DEC2;--ew-ink:#3A1712;--ew-ink-2:#6B4A40;--ew-ink-3:#9A7D70;
+  --ew-paper:#FAEBD6;--ew-paper-2:#F3DEC2;--ew-ink:#3A1712;--ew-ink-2:#6B4A40;--ew-ink-3:#816258;
   --ew-gold:#C8974A;--ew-gold-2:#E8CB8D;--ew-gold-3:#8E5F22;--ew-green:#5E7B5F;
   --ew-serif:'Gilda Display','Didot','Bodoni MT',Georgia,serif;--ew-italic:'Bodoni Moda',Georgia,serif;--ew-left:max(var(--pad),calc((100vw - var(--maxw)) / 2));--ew-capr:calc(var(--pad) + 76px);background:var(--ew-red)}
 html.ew body{background:var(--ew-red)}

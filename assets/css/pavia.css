@@ -186,7 +186,7 @@ html.pv-motion .pv-open{position:absolute;inset:0;z-index:3;height:auto;min-heig
 .pv-lift-steps li.on,.pv-tour-steps li.on{width:56px;background:var(--pv-cream)}
 
 /* ---------- 04 · every home: the homes as the buildings stand, then the drawing table ---------- */
-.pv-plans{background:var(--pv-plan);color:var(--pv-brown);padding-block:var(--sec)}
+.pv-plans{--pv-terra:#844520;background:var(--pv-plan);color:var(--pv-brown);padding-block:var(--sec)}
 .pv-plans-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,96px);align-items:end}
 .pv-plans-h .pv-k{color:var(--pv-terra)}
 .pv-plans-h h2{font-size:clamp(48px,min(4.8vw,9svh),100px);margin-top:var(--s-4)}

@@ -13,7 +13,7 @@
    the house's own. The brochure's red is #BD202C and its paper #F0E2CD. Scoped to html.mr.
    ========================================================= */
 html.mr{--mr-red:#BD202C;--mr-red-2:#9C1A24;--mr-deep:#7A121B;--mr-wine:#4E0B11;--mr-night:#2C0609;
-  --mr-cream:#F0E2CD;--mr-cream-2:#F9EBD7;--mr-ink:#5A1219;--mr-ink-2:#7E4A42;--mr-ink-3:#A27F74;
+  --mr-cream:#F0E2CD;--mr-cream-2:#F9EBD7;--mr-ink:#5A1219;--mr-ink-2:#7E4A42;--mr-ink-3:#885853;
   --mr-serif:'Marcellus','Optima','Trajan Pro',Georgia,serif;background:var(--mr-red)}
 html.mr body{background:var(--mr-red)}
 html.mr main{--d-1:#FFF7EC;--d-2:var(--mr-cream);--d-3:rgba(240,226,205,.74);--d-4:rgba(240,226,205,.56);
