@@ -104,7 +104,7 @@
 }
 @media (max-aspect-ratio:9/10){:root{--tw:66vw;--msw:62vw}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--ink);scrollbar-gutter:stable}
+html{-webkit-text-size-adjust:100%;background:var(--ink);scrollbar-gutter:stable;overflow-x:clip}   /* a wide fixed layer (grain, a pinned scene) never widens a phone's page */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
@@ -745,7 +745,13 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
   .pj-name{font-size:var(--fs-h2)}
   .pj-line{margin-top:var(--s-2);font-size:var(--fs-body)}
   .pj-facts{margin-top:var(--s-3)}
-  .pj-facts div+div{padding-left:var(--s-3)}
+  @media (min-width:350px){   /* sizes and the last fact keep to one line; the type takes what is left */
+    .pj-facts{grid-template-columns:minmax(0,1fr) auto auto}
+    .pj-facts div+div dd{white-space:nowrap}
+  }
+  .pj-facts div{padding-right:var(--s-2)}
+  .pj-facts div+div{padding-left:var(--s-2)}
+  .pj-facts dd{font-size:15px;line-height:1.35}
   .pj-acts{flex-wrap:nowrap;gap:var(--s-2);margin-top:var(--s-3)}
   @media (max-height:640px){   /* a short phone screen: the open card keeps its buttons; the one-line description waits for the project page */
     .projects{--grow:6}
@@ -938,7 +944,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
         <dl class="m-facts">
           <div><dt>Site</dt><dd>4 acres</dd></div>
           <div><dt>Keys</dt><dd>About 250</dd></div>
-          <div><dt>Homes</dt><dd>36 to 122 m²</dd></div>
+          <div><dt>Homes</dt><dd>36 to 122&nbsp;m²</dd></div>
         </dl>
         <div class="m-actions"><a class="pill-l" href="montro-residence.html"><span>Discover Montro</span><i><svg class="arrow"><use href="#arr"/></svg></i></a><a class="play play-vr play-ghost" href="montro-tour/index.html" data-vr><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8.5C3 7.7 3.7 7 4.5 7h15c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-4.2l-1.8-2.6a1.8 1.8 0 0 0-3 0L8.7 17H4.5C3.7 17 3 16.3 3 15.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/></svg></i>View virtual tour</a></div>
       </div>
@@ -964,7 +970,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
           <div class="pj-bot">
             <h3 class="pj-name">Montro Residence</h3>
             <p class="pj-line">Serviced and hotel apartments run by Swiss Inn, ten minutes from Sphinx International Airport.</p>
-            <dl class="pj-facts"><div><dt>Type</dt><dd>Serviced apartments</dd></div><div><dt>Sizes</dt><dd>36 to 122 m²</dd></div><div><dt>Operator</dt><dd>Swiss Inn</dd></div></dl>
+            <dl class="pj-facts"><div><dt>Type</dt><dd>Serviced apartments</dd></div><div><dt>Sizes</dt><dd>36 to 122&nbsp;m²</dd></div><div><dt>Operator</dt><dd>Swiss Inn</dd></div></dl>
             <div class="pj-acts"><a class="pill-l" href="montro-residence.html"><span>Discover</span><i><svg class="arrow"><use href="#arr"/></svg></i></a><a class="pill" href="#contact" data-scroll data-pick="Montro Residence">Register interest</a></div>
           </div>
         </div>
@@ -978,7 +984,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
           <div class="pj-bot">
             <h3 class="pj-name">Pavia</h3>
             <p class="pj-line">Three classical buildings around a pool garden, with a club house, a padel court and a jogging track.</p>
-            <dl class="pj-facts"><div><dt>Type</dt><dd>Apartments · penthouses</dd></div><div><dt>Sizes</dt><dd>134 to 231 m²</dd></div><div><dt>Buildings</dt><dd>P1 · P2 · P3</dd></div></dl>
+            <dl class="pj-facts"><div><dt>Type</dt><dd>Apartments · penthouses</dd></div><div><dt>Sizes</dt><dd>134 to 231&nbsp;m²</dd></div><div><dt>Buildings</dt><dd>P1 · P2 · P3</dd></div></dl>
             <div class="pj-acts"><a class="pill-l" href="pavia.html"><span>Discover</span><i><svg class="arrow"><use href="#arr"/></svg></i></a><a class="pill" href="#contact" data-scroll data-pick="Pavia">Register interest</a></div>
           </div>
         </div>
@@ -992,7 +998,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
           <div class="pj-bot">
             <h3 class="pj-name">Elite West</h3>
             <p class="pj-line">Family apartments in landscaped gardens, with a kids area and a commercial mall.</p>
-            <dl class="pj-facts"><div><dt>Type</dt><dd>Apartments</dd></div><div><dt>Sizes</dt><dd>121 to 207 m²</dd></div><div><dt>Bedrooms</dt><dd>Mostly 3</dd></div></dl>
+            <dl class="pj-facts"><div><dt>Type</dt><dd>Apartments</dd></div><div><dt>Sizes</dt><dd>121 to 207&nbsp;m²</dd></div><div><dt>Bedrooms</dt><dd>Mostly 3</dd></div></dl>
             <div class="pj-acts"><a class="pill-l" href="elite-west.html"><span>Discover</span><i><svg class="arrow"><use href="#arr"/></svg></i></a><a class="pill" href="#contact" data-scroll data-pick="Elite West">Register interest</a></div>
           </div>
         </div>
