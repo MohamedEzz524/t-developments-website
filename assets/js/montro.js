@@ -38,7 +38,10 @@
     frame.addEventListener('load', () => { frame.classList.add('is-in'); say(live ? 'live' : 'idle'); }, { once: true });
     frame.src = frame.dataset.src;
   };
-  if (document.readyState === 'complete') setTimeout(load, 400); else addEventListener('load', () => setTimeout(load, 400));
+  // M2: the poster (the aerial still) stands in until the visitor first moves; the tour's 700 KB waits for that
+  const wake = () => { ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'].forEach(t => removeEventListener(t, wake)); load(); };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'].forEach(t => addEventListener(t, wake, { passive: true }));
+  if (location.hash === '#tour') wake();
 
   /* ---------- 01 · the doors ---------- */
   let st = null;
