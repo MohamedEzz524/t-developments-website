@@ -844,8 +844,11 @@
     return new Promise(function (res) { var i = new Image(); i.onload = i.onerror = function () { res(src); }; i.src = src; });
   }
   function loadPanoFaces(id) { return Promise.all(FACES.map(function (k) { return loadImg(faceSrc(id, k)); })); }
+  // D7: phones and data-saver keep the 1536 px faces; the 3072 px set is for large screens only
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
   function upgradeFaces(id, token) {
-    if (Math.max(W, H) * (window.devicePixelRatio || 1) < 1400) return;
+    if (saveData || touch || Math.max(W, H) * (window.devicePixelRatio || 1) < 1400) return;
     FACES.forEach(function (k) {
       loadImg(faceSrc(id, k, true)).then(function (src) { if (pv.loading === token && pv.id === id) pv.faces[k].src = src; });
     });
@@ -938,8 +941,13 @@
         if (rotateOn) startRotate();
       });
       upgradeFaces(id, token);
-      // warm the next views
-      setTimeout(function () { p.links.forEach(function (l) { FACES.forEach(function (k) { loadImg(faceSrc(l.to, k)); }); }); }, 1500);
+      // D7: warm only the view straight ahead (the link nearest to where the visitor faces), and none on data-saver
+      if (!saveData && p.links.length) setTimeout(function () {
+        if (token !== pv.loading) return;
+        var d = function (l) { var a = Math.abs(((l.yaw - pv.yaw) % 360 + 540) % 360 - 180); return a; };
+        var next = p.links.slice().sort(function (a, b) { return d(a) - d(b); })[0];
+        FACES.forEach(function (k) { loadImg(faceSrc(next.to, k)); });
+      }, 1500);
     });
   }
   function goPlan(focus) {
