@@ -888,11 +888,11 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
 </div>
 
 <!-- phones: Enquire rides along the bottom of the screen once the hero has passed -->
-<div class="dock" aria-label="Quick contact">
+<div class="dock" role="group" aria-label="Quick contact">
   <a class="dock-enq" href="contact.html">Enquire <svg class="arrow"><use href="#arr"/></svg></a>
 </div>
 <!-- WhatsApp: one icon pinned to the bottom-right corner, on every screen, once the hero has passed -->
-<a class="wa" href="https://wa.me/201148006052" target="_blank" rel="noopener" aria-label="WhatsApp a T advisor"><svg><use href="#wa"/></svg><span class="wa-tip">Chat with an advisor</span></a>
+<a class="wa" href="https://wa.me/201148006052" target="_blank" rel="noopener" aria-label="Chat with an advisor on WhatsApp"><svg><use href="#wa"/></svg><span class="wa-tip">Chat with an advisor</span></a>
 
 <main id="top">
 
@@ -1054,7 +1054,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
       <div class="hs-l">
         <p class="hs-lead">One family, one line: five moments that shaped T.</p>
         <div>
-          <div class="odo" aria-label="Year"><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></div>
+          <div class="odo" role="img" aria-label="1995"><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="d"><span class="d-in"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></div>
           <div class="hs-eras stack">
             <div class="hs-era"><h3>A strategic entry into real estate.</h3><p>Land acquisition and trading: the first line, drawn with patience.</p></div>
             <div class="hs-era"><h3>From land to full-scale development.</h3><p>A shift from land investment to building, construction and sales.</p></div>
@@ -1203,7 +1203,7 @@ html.is-loading .hero-words,html.is-loading .ui,html.is-loading .hdr,html.is-loa
       <div class="f-col"><span class="lbl">Contact</span><a href="tel:16702">Hotline 16702</a><a href="mailto:info@tajdevelopments.net">info@tajdevelopments.net</a><a href="https://wa.me/201148006052" target="_blank" rel="noopener">WhatsApp</a></div>
       <div class="f-col"><span class="lbl">Visit</span><p>20 West Mall,<br>Sheikh Zayed City, Giza</p><p class="f-hours">Sales office · Saturday to Thursday, 10 am to 7 pm</p><div class="f-soc"><a href="https://www.instagram.com/tajrealestateegypt" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/taj.development.eg" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@tajdevelopment2023" target="_blank" rel="noopener">YouTube</a></div></div>
     </div>
-    <div class="fmark" aria-label="Follow The T."><div class="fm-base">FOLLOW THE T.</div></div>
+    <div class="fmark"><div class="fm-base">FOLLOW THE T.</div></div>
     <div class="foot-bot"><span>© 2026 T Developments · Formerly Taj Developments · Est. 1995</span><span class="f-note">Images are artist’s impressions. Designs, finishes and areas may change before handover.</span><a class="to-top" href="#top" data-scroll><span>Back to the top</span><i><svg viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></a></div>
   </div>
 </footer>
@@ -1793,7 +1793,8 @@ window.TState = { x:0, y:0, scale:1, rotX:0, rotY:0, rotZ:0, light:0, flash:0, t
   (() => {
     const years = [1995, 2000, 2010, 2018, 2026], caps = ['Fig. 1995 · Land', 'Fig. 2000 · Development', 'Fig. 2010 · Expansion', 'Fig. 2018 · Taj Developments', 'Fig. Today · T Developments'];
     const cols = $$('.odo .d-in'), eras = $$('.hs-era'), imgs = $$('.hs-frame img');
-    const setYear = (y, instant) => String(y).split('').forEach((d, k) => gsap.to(cols[k], { yPercent: -d * 10, duration: instant ? 0 : 1.1, delay: instant ? 0 : k * .06, ease: 'expo.inOut', overwrite: true }));
+    const odo = $('.odo');
+    const setYear = (y, instant) => (odo && odo.setAttribute('aria-label', String(y)), String(y)).split('').forEach((d, k) => gsap.to(cols[k], { yPercent: -d * 10, duration: instant ? 0 : 1.1, delay: instant ? 0 : k * .06, ease: 'expo.inOut', overwrite: true }));
     // the ruler: 32 ticks, 1995 → today; the ticks light up behind the travelling T
     const span = 31, majors = { 1995: '1995', 2000: '2000', 2010: '2010', 2018: '2018', 2026: 'Today' }, tk = $('.hs-ticks');
     for (let y = 1995; y <= 2026; y++) {

@@ -125,6 +125,7 @@ html.mr .lbl{letter-spacing:var(--ls-label)}
 .mr-tb dd{margin:var(--s-3) 0 var(--s-2);font-family:var(--mr-serif);font-size:clamp(40px,5vw,84px);line-height:1;color:var(--mr-red)}
 .mr-tb dd small{font-family:var(--f);font-size:.22em;letter-spacing:.14em;text-transform:uppercase;margin-left:.4em;color:var(--mr-ink-2)}
 .mr-tb em{font-style:normal;font-size:14px;color:var(--mr-ink-2)}
+.mr-tb dd.mr-tb-note{margin:0;font:inherit;line-height:1.5;color:inherit}   /* the caption is a dd now, so the dl is valid (G11) */
 
 /* =========================================================
    03 · HOSTED BY SWISS INN
