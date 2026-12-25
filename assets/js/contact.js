@@ -159,7 +159,7 @@
     const hint = inp.placeholder;
     const href = () => {
       const role = inp.value.trim();
-      go.href = 'mailto:info@tajdevelopments.net?subject=' + encodeURIComponent('Application: ' + (role || 'Open application'))
+      go.href = 'mailto:info@tajdevelopment.net?subject=' + encodeURIComponent('Application: ' + (role || 'Open application'))
         + '&body=' + encodeURIComponent('Hello T Developments,\n\nPlease find my CV attached.\n\n');
     };
     inp.addEventListener('input', href);

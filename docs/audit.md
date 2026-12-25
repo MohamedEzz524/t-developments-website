@@ -214,6 +214,8 @@ Checked in the built-in browser at 390, 768 and 1440 px against the untouched co
 | G8 | 133 `dahy1.github.io` URLs (canonical, OG, Twitter, JSON-LD, sitemap, tour) now point at `mohamedezz524.github.io`. | `grep` finds none left outside `docs/`. |
 | G11 | Labelled divs get a role (dock `group`, reels `region`); the decorative footer mark loses its label; the Montro numbers `dl` holds only `dt`/`dd`; the history odometer is one image named with the current year; the WhatsApp button, Pavia map stops and Pavia film labels contain their visible text. | Numbers look the same at 1440 px. |
 | G1 | Every request form and the newsletter post through [lead.js](../assets/js/lead.js) to Web3Forms (D3). **The access key is still empty**, so nothing is sent yet; the form now says "Online requests are not switched on yet. Please call 16702 or WhatsApp us" in red instead of a false "an advisor will call you". Paste the key into `ACCESS_KEY` and the forms go live. | Home, Pavia, Contact and the newsletter tested: message shows, no success screen, no errors. |
+| C1 | Every `info@tajdevelopments.net` (links, text, JSON-LD, the contact script) is now `info@tajdevelopment.net`, the domain that has a mail server. | No `tajdevelopments` left in the site files. |
+| C2 | The 6th of October office ("50, Street 6, Touristic Village", the wording already on the Contact page) joins West Mall in the footer of all 11 pages and in the JSON-LD address list (Home, Contact). The opening hours stay with the West Mall sales office; the site has no hours for October. | Footer checked at 390 and 1440 px; JSON-LD parses. |
 
 Changed CSS and JS files got a new `?v=` so Pages serves the new copies.
 
