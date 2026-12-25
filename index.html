@@ -32,8 +32,8 @@
 <link rel="preload" href="assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.home.min.js"}}</script>
+<link rel="modulepreload" href="assets/vendor/three.home.min.js">
 <link rel="preload" as="image" href="assets/img/hero-montro.webp" fetchpriority="high" media="(min-aspect-ratio: 9/10)" type="image/webp">
 <link rel="preload" as="image" href="assets/img/hero-montro-m.webp" fetchpriority="high" media="(max-aspect-ratio: 9/10)" type="image/webp">
 
@@ -1372,6 +1372,9 @@ window.TState = { x:0, y:0, scale:1, rotX:0, rotY:0, rotZ:0, light:0, flash:0, t
     const pen = { f: 0 };
     const drawTo = () => paths.forEach((p, k) => { p.style.strokeDashoffset = 1 - pen.f; const q = p.getPointAtLength(p.getTotalLength() * pen.f); pens[k].setAttribute('cx', q.x); pens[k].setAttribute('cy', q.y); });
     const tl = gsap.timeline();
+    // H1: seen once this session, the drawing runs four times faster; from the cast on, the usual pace
+    let seen = false; try { seen = sessionStorage.getItem('t-intro') === '1'; sessionStorage.setItem('t-intro', '1'); } catch (e) {}
+    if (seen) { tl.timeScale(4); tl.add(() => tl.timeScale(1), 1.6); }
     // 1 — the T is drawn at once: two pens leave the top centre and meet at the foot, while the sentence appears
     tl.to(pens, { opacity: 1, duration: .25 }, .15)
       .to(pen, { f: 1, duration: 1.45, ease: 'power3.inOut', onUpdate: drawTo }, .15)
@@ -2034,7 +2037,7 @@ function init() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { document.documentElement.classList.add('no-webgl'); window.TReady = true; window.dispatchEvent(new Event('tready')); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));   // H1: 1.5 on phones
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .03;
@@ -2104,8 +2107,8 @@ function init() {
   const dustMat = new THREE.PointsMaterial({ size: .04, map: new THREE.CanvasTexture(dc), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xcfdbea });
   scene.add(new THREE.Points(dg, dustMat));
 
-  let visW = 1, visH = 1;
-  const resize = () => { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z; visW = visH * camera.aspect; };
+  let visW = 1, visH = 1, lastSig = '';
+  const resize = () => { lastSig = ''; const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z; visW = visH * camera.aspect; };
   resize(); window.addEventListener('resize', resize);
   const m = { x: 0, y: 0, sx: 0, sy: 0 };
   window.addEventListener('pointermove', e => { m.x = e.clientX / window.innerWidth * 2 - 1; m.y = e.clientY / window.innerHeight * 2 - 1; });
@@ -2129,6 +2132,10 @@ function init() {
 
     renderer.toneMappingExposure = .03 + s.light * 1.02 + s.flash * 1.6;
     dustMat.opacity = .5 * s.light * live;
+    // H1: with no dust showing, a frame identical to the last one is not drawn again
+    const sig = [holder.position.x, holder.position.y, holder.scale.x, holder.rotation.x, holder.rotation.y, holder.rotation.z, renderer.toneMappingExposure, key.intensity, s.refl, T.visible ? 1 : 0, r.top].map(v => v.toFixed(5)).join();
+    if (dustMat.opacity === 0 && sig === lastSig) return;
+    lastSig = sig;
     const a = dg.attributes.position.array;
     for (let j = 0; j < N; j++) { a[j * 3 + 1] += .003 * spd[j]; a[j * 3] += Math.sin(t * .3 + j) * .0007; if (a[j * 3 + 1] > 3.2) a[j * 3 + 1] = -3.2; }
     dg.attributes.position.needsUpdate = true;
