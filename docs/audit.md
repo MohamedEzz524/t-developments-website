@@ -200,6 +200,23 @@ Gaps:
 
 At launch: remove `noindex` and `Disallow: /`, point `robots.txt` at the new sitemap, submit it in Search Console, and keep the redirect map for at least a year.
 
+## Bugs fixed (2026-12-25)
+
+Checked in the built-in browser at 390, 768 and 1440 px against the untouched copy. No console errors on any page.
+
+| ID | Fix | Check |
+|---|---|---|
+| H2 | **Not a bug.** The audit shot caught the light wipe halfway across a word. | At 390 px the longest word ends at 300 of 372 px; at 768 px at 568 of 729 px. Every word lights fully once the wipe ends. |
+| M1 | `.send-row` wraps and the note keeps at least 180 px, so on a phone it drops under the button ([site.css](../assets/css/site.css)). Desktop layout unchanged. | Montro at 390 px: note 240 px wide, 2 lines, below the button (was a one-word column). |
+| P2 | The WhatsApp button steps aside while any form's send button passes under it ([site.js](../assets/js/site.js)). | Pavia at 390 px: hidden while the button overlaps it, back once it moves on. |
+| G6 | Footer social links, Home and Projects WhatsApp links, Pavia and Montro "Projects" links padded to 24 px+ with negative margins, so nothing moves. | Scan of every link, button and input at 390 px on 7 pages: 0 under 24 px (was 6). |
+| E2 | Left as is. The Elite plan bar packs 19 homes into 320 px (some 0 to 7 px apart), so bigger hit areas would overlap. The filter chips above reach the same homes. | |
+| G8 | 133 `dahy1.github.io` URLs (canonical, OG, Twitter, JSON-LD, sitemap, tour) now point at `mohamedezz524.github.io`. | `grep` finds none left outside `docs/`. |
+| G11 | Labelled divs get a role (dock `group`, reels `region`); the decorative footer mark loses its label; the Montro numbers `dl` holds only `dt`/`dd`; the history odometer is one image named with the current year; the WhatsApp button, Pavia map stops and Pavia film labels contain their visible text. | Numbers look the same at 1440 px. |
+| G1 | Every request form and the newsletter post through [lead.js](../assets/js/lead.js) to Web3Forms (D3). **The access key is still empty**, so nothing is sent yet; the form now says "Online requests are not switched on yet. Please call 16702 or WhatsApp us" in red instead of a false "an advisor will call you". Paste the key into `ACCESS_KEY` and the forms go live. | Home, Pavia, Contact and the newsletter tested: message shows, no success screen, no errors. |
+
+Changed CSS and JS files got a new `?v=` so Pages serves the new copies.
+
 ## Decisions for Sayed
 
 | # | Question | My recommendation |
