@@ -61,7 +61,18 @@ Measured lag, current CSS vs the same page with the transition switched off in t
 | F2 | Montro text card opacity at the moment the scroll reaches the end of the hero | 24% | 100% |
 | F2 | Frames until the card fades out after scrolling back | 19 | 6 (GSAP's own `scrub: .3` smoothing) |
 
-Clip: [f2-montro-hero-before.mp4](motion/clips/f2-montro-hero-before.mp4) records the Montro hero down and back up at 1280 px, about 12 fps from the built-in browser. The text card fades in after the scroll stops. Side by side: [f2-montro-hero-before-after.mp4](motion/clips/f2-montro-hero-before-after.mp4) ([gif](motion/clips/f2-montro-hero-before-after.gif)), same script on both copies (rest 0.15 s, scroll 0 to 1000 px in 0.7 s, hold 1.6 s), 1280x800, about 30 fps. Untouched (left): the card is still hidden at t=0.95 s and shows by t=1.36 s. Fixed (right): the card is in at t=0.93 s, as the scroll lands. Fps on the fixed pages still needs a rerun with the app window open; a hidden pane throttles frames.
+Clip: [f2-montro-hero-before.mp4](motion/clips/f2-montro-hero-before.mp4) records the Montro hero down and back up at 1280 px, about 12 fps from the built-in browser. The text card fades in after the scroll stops. Side by side: [f2-montro-hero-before-after.mp4](motion/clips/f2-montro-hero-before-after.mp4) ([gif](motion/clips/f2-montro-hero-before-after.gif)), same script on both copies (rest 0.15 s, scroll 0 to 1000 px in 0.7 s, hold 1.6 s), 1280x800, about 30 fps. Untouched (left): the card is still hidden at t=0.95 s and shows by t=1.36 s. Fixed (right): the card is in at t=0.93 s, as the scroll lands.
+
+**Fps after the fixes** (2026-12-25, pane on screen, same rAF test: down 25 px/frame, down 80, up 80). Cells read fps / worst frame ms / frames > 50 ms / flashes.
+
+| Page | Desktop 1440 down 25 | down 80 | up 80 | Mobile 375 down 25 | down 80 | up 80 | GSAP/CSS fights |
+|---|---|---|---|---|---|---|---|
+| Home | 99/50/0/0 | 100/10/0/0 | 100/20/0/0 | 98/60/1/0 | 100/20/0/0 | 99/40/0/0 | 0 |
+| Montro | 99/30/0/0 | 100/10/0/0 | 97/70/1/0 | 88/550/1/0, repeat 100/20/0/0 | 88/190/1/0, repeat 100/10/0/0 | 100/10/0/0 | 0 |
+| Elite West | 99/30/0/0 | 100/10/0/0 | 100/10/0/0 | 99/60/1/0 | 100/10/0/0 | 99/20/0/0 | 0 |
+| Pavia | 83/160/8/0, repeat 94/30/0/0 | 87/50/0/0, repeat 99/20/0/0 | 94/20/0/0 | 82/1020/1/0, repeat 98/20/0/0 | 93/70/1/0 | 100/10/0/0 | 0 |
+
+No flashes anywhere. The single long frames on the first mobile pass of Montro (550 ms) and Pavia (1020 ms) are cold loads: a repeat pass on the fixed copy and a pass on the untouched copy (Pavia 99/30, Montro 99/30) both run clean. Media and lazy loading (performance step) should remove them for first visits.
 
 **Fixed 2026-12-25** (approved), each checked in the built-in browser against the untouched copy:
 
