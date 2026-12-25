@@ -67,7 +67,7 @@ ul,ol{list-style:none}
 .curtain{position:fixed;inset:0;z-index:250;background:var(--ink);display:grid;place-items:center;pointer-events:none;transform:translateY(0)}
 .curtain svg{width:clamp(64px,7vw,110px);fill:url(#chrome)}
 .curtain::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(219,222,227,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(219,222,227,.045) 1px,transparent 1px);background-size:64px 64px;background-position:center}
-html.is-loading body{overflow:hidden}
+html.is-loading body{overflow:hidden}html.is-loading .grain{display:none}   /* the grain arrives with the page, so the scroll switching on at load never counts as a shift (CLS) */
 
 /* =========================================================
    HEADER · NAV · MENU · WHATSAPP: identical to the home page
@@ -905,7 +905,8 @@ html.is-loading body{overflow:hidden}
 .ar-back .arrow{width:14px;height:14px;transform:scaleX(-1);transition:transform .6s var(--ease)}
 .ar-back:hover .arrow{transform:scaleX(-1) translateX(5px)}
 .ar-mast-k{display:flex;justify-content:space-between;gap:var(--s-5);padding-bottom:var(--s-3);border-bottom:1px solid var(--line-d2);color:var(--l-3)}
-.ar-mast-n{display:block;padding:clamp(10px,1.4vw,24px) 0 clamp(6px,.8vw,14px);font-size:200px;font-weight:700;letter-spacing:-.05em;line-height:.86;white-space:nowrap;text-align:center;color:var(--l-1)}
+.ar-mast{container-type:inline-size}   /* the name starts at its fitted size (per-page --k), so the fit script never moves the page (CLS) */
+.ar-mast-n{display:block;padding:clamp(10px,1.4vw,24px) 0 clamp(6px,.8vw,14px);font-size:calc(var(--k,.2) * 100cqi);font-weight:700;letter-spacing:-.05em;line-height:.86;white-space:nowrap;text-align:center;color:var(--l-1)}
 .ar-rule{position:relative;display:block;height:9px}
 .ar-rule::before,.ar-rule::after{content:"";position:absolute;left:0;right:0;background:var(--l-1)}
 .ar-rule::before{top:0;height:3px}
