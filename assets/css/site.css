@@ -974,7 +974,7 @@ html.is-loading body{overflow:hidden}
 .pills input:checked+label{background:var(--l-1);color:var(--white);border-color:var(--l-1)}
 .pills input:checked+label::before{background:currentColor}
 .pills input:focus-visible+label{outline:2px solid var(--l-1);outline-offset:2px}
-.send-row{display:flex;align-items:center;gap:var(--s-5);margin-top:var(--s-5)}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);margin-top:var(--s-5)}
 .send{position:relative;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:var(--s-5);padding:var(--s-2) var(--s-2) var(--s-2) var(--s-6);border-radius:100px;background:var(--l-1);color:var(--white);font-size:var(--fs-btn);font-weight:700;letter-spacing:var(--ls-btn);text-transform:uppercase;overflow:hidden}
 .send::before{content:"";position:absolute;inset:0;background:var(--graphite);transform:translateX(-101%);transition:transform .7s var(--ease)}
 .send:hover::before{transform:none}
@@ -982,7 +982,7 @@ html.is-loading body{overflow:hidden}
 .send i{width:48px;height:48px;border-radius:50%;background:var(--white);color:var(--l-1);display:grid;place-items:center}
 .send .arrow{width:16px;height:16px}
 .send:hover .arrow{transform:translateX(4px)}
-.send-note{max-width:240px;font-size:var(--fs-small);line-height:1.5;color:var(--l-3)}
+.send-note{flex:1 1 180px;max-width:240px;font-size:var(--fs-small);line-height:1.5;color:var(--l-3)}
 .ok{display:none;padding:var(--s-7) 0;border-top:1px solid var(--l-1)}
 .sent .ok{display:block}
 .ok .lbl{display:block;color:var(--l-3);margin-bottom:var(--s-4)}
@@ -1192,6 +1192,7 @@ html.is-loading body{overflow:hidden}
 .f-col a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
 .f-col a:hover::after{transform:scaleX(1);transform-origin:left}
 .f-col .f-soc{display:flex;gap:var(--s-4);margin-top:var(--s-4)}
+.f-col .f-soc a{display:inline-block;padding:6px 0;margin:-6px 0}   /* 24px+ tap height, same layout (G6) */
 .fmark{position:relative;margin-top:var(--s-6);font-size:12vw;font-weight:700;letter-spacing:-.055em;line-height:.8;white-space:nowrap;user-select:none;padding:.1em 0 .04em;clip-path:inset(-40% -4% 0 -4%)}
 .fm-base .ch{padding:.12em .1em .06em;margin:-.12em -.1em -.06em;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:var(--ghost);background-repeat:no-repeat}
 .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:var(--s-5);padding:var(--s-5) 0;color:var(--d-3);font-size:var(--fs-small);border-top:1px solid var(--line)}

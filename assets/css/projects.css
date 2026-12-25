@@ -116,7 +116,7 @@
 .reach .lbl{display:block;color:var(--d-3);margin-bottom:var(--s-2)}
 .reach .hot{font-size:var(--fs-num-m);font-weight:300;letter-spacing:var(--ls-num);line-height:.9;color:var(--d-1)}
 .reach a:not(.hot),.reach p{font-size:var(--fs-body);color:var(--d-2)}
-.reach a:not(.hot){border-bottom:1px solid var(--line-2)}
+.reach a:not(.hot){border-bottom:1px solid var(--line-2);display:inline-block;padding-top:4px;margin-top:-4px}   /* 24px tap height, border stays put (G6) */
 .cta .cta-card{grid-column:7/13}
 @media (max-width:900px){
   .pj-names a{grid-template-columns:30px minmax(0,1fr) 18px}

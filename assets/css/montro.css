@@ -92,6 +92,7 @@ html.mr .lbl{letter-spacing:var(--ls-label)}
 .mr-cover a{pointer-events:auto}
 .mr-cap{display:flex;gap:var(--s-3);color:var(--d-3);justify-content:center}
 .mr-cap i{font-style:normal;opacity:.6}
+.mr-cap a{display:inline-block;padding:5px 0;margin:-5px 0}   /* 24px tap height, same layout (G6) */
 .mr-logo{align-self:center;justify-self:center;margin:0;line-height:0;display:flex;flex-direction:column;align-items:center}
 .mr-logo img{width:clamp(250px,34vw,560px);height:auto;filter:drop-shadow(0 2px 18px rgba(44,6,9,.35))}
 .mr-tag{position:absolute;left:0;right:0;top:calc(50% + clamp(70px,9.6vw,160px));text-align:center;font-family:var(--mr-serif);font-size:clamp(12px,1.05vw,16px);letter-spacing:.42em;text-transform:uppercase;color:var(--d-3);margin:0;padding-left:.42em}

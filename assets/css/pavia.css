@@ -41,6 +41,7 @@ html.pv.menu-open .enq{background:var(--pv-cream);color:var(--pv-brown)}
 /* type */
 .pv-serif{font-family:var(--pv-serif);font-weight:300;text-transform:uppercase;letter-spacing:.005em;line-height:.86}
 .pv-k{display:inline-block;font-size:var(--fs-label);font-weight:500;letter-spacing:.24em;text-transform:uppercase;line-height:1.4}
+a.pv-k{padding:5px 0;margin:-5px 0}   /* 24px tap height, same layout (G6) */
 .pv-ulink{display:inline-flex;align-items:center;gap:var(--s-3);padding-bottom:6px;font-size:var(--fs-btn);font-weight:700;letter-spacing:var(--ls-btn);text-transform:uppercase;
   background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .7s var(--ease)}
 .pv-ulink:hover{background-size:0 1px;background-position:100% 100%}

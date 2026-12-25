@@ -408,13 +408,17 @@
   const placeInd = () => { if (onA && ind) gsap.set(ind, { x: onA.offsetLeft, width: onA.offsetWidth, opacity: 1 }); };
   placeInd();
   const navProg = $('.nav-prog i'), dock = $('.dock'), wa = $('.wa'), hero = $('.ph, .pv-hero, .pt, .ab-open, .cx, .md'), contact = $('#contact');
+  // the WhatsApp button also steps aside while a form's send button passes under it (P2)
+  const sends = $$('.send');
+  const underWa = () => { if (!wa || !sends.length) return false; const l = wa.offsetLeft - 8, t = wa.offsetTop - 8, r = l + wa.offsetWidth + 16, b = t + wa.offsetHeight + 16;
+    return sends.some(el => { const q = el.getBoundingClientRect(); return q.right > l && q.left < r && q.bottom > t && q.top < b; }); };
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => {
     if (navProg) navProg.style.transform = `scaleX(${self.progress.toFixed(4)})`;
     // WhatsApp and the phone dock arrive once the opening has passed (a held opening counts its whole hold), and step aside for the enquiry
     const heroH = hero && (hero.parentElement.classList.contains('pin-spacer') ? hero.parentElement : hero).offsetHeight;
     const past = !hero || self.scroll() > heroH * .7;
     const clear = !contact || contact.getBoundingClientRect().top > window.innerHeight * .7 || contact.getBoundingClientRect().bottom < 0;
-    if (wa) wa.classList.toggle('on', past);
+    if (wa) wa.classList.toggle('on', past && !underWa());
     if (dock) dock.classList.toggle('on', past && clear);
   } });
 
